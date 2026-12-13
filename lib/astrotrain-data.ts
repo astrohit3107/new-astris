@@ -18,10 +18,10 @@ export const ASTROTRAIN = {
   positioning: 'Astronomy experiences, built into your property',
   /** One-line summary used on the homepage teaser. */
   teaser:
-    'We equip your property, train your team and set up the sessions — so stargazing becomes something your guests remember, run by your own staff.',
+    'We equip your property, train your team and set up the sessions, so stargazing becomes something your guests remember, run by your own staff.',
   heroTitle: 'Turn the night sky into your guest experience',
   heroLead:
-    'Properties with dark skies are sitting on an asset most never use. AstroTrain turns it into a running experience — professional telescopes installed and calibrated, your staff trained to lead sessions, and the operational know-how to keep it going after we leave.',
+    'Properties with dark skies are sitting on an asset most never use. AstroTrain turns it into a running experience: professional telescopes installed and calibrated, your staff trained to lead sessions, and the operational know-how to keep it going after we leave.',
   path: '/astrotrain',
   image: '/programs/astrotrain-resort.jpeg',
   imageAlt: 'Guests observing through a Dobsonian telescope at night at a resort',
@@ -32,7 +32,7 @@ export const ASTROTRAIN_OPPORTUNITY = {
   eyebrow: 'The opportunity',
   title: 'Your darkest asset is the one above the property.',
   body: [
-    'Guests who travel out of the city arrive under a sky they cannot see at home — and most properties leave that entirely unused. The evening ends at dinner.',
+    'Guests who travel out of the city arrive under a sky they cannot see at home, and most properties leave it entirely unused. The evening ends at dinner.',
     'A properly run astronomy session changes the shape of the night. It gives guests a reason to stay outside, a story to take home, and gives the property something genuinely distinctive that competitors cannot copy by buying furniture.',
   ],
 } as const
@@ -60,7 +60,7 @@ export const ASTROTRAIN_CAPABILITIES: AstroTrainCapability[] = [
   {
     title: 'Astronomy Knowledge',
     description:
-      'The underlying sky knowledge — what to show, when it is visible, and how to explain it well to a mixed audience.',
+      'The underlying sky knowledge: what to show, when it is visible, and how to explain it well to a mixed audience.',
     icon: 'BookOpen',
   },
   {
@@ -72,7 +72,7 @@ export const ASTROTRAIN_CAPABILITIES: AstroTrainCapability[] = [
   {
     title: 'Guest Experience',
     description:
-      'Curated sessions designed as part of the property’s evening, not a piece of equipment left on a lawn.',
+      'Sessions planned as part of the property’s evening, not a piece of equipment left on a lawn.',
     icon: 'Sparkles',
   },
   {
@@ -128,7 +128,7 @@ export const ASTROTRAIN_EXPERIENCE: { title: string; description: string }[] = [
   {
     title: 'A session, not a spectacle',
     description:
-      'Guests are guided through the sky — what is up tonight, why it is there, and what they are looking at — before the eyepiece.',
+      'Before anyone gets to the eyepiece, guests are guided through the sky: what is up tonight, why it is there, and what they are looking at.',
   },
   {
     title: 'Real optics',

@@ -1,10 +1,13 @@
+import { readdirSync, statSync } from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import nextConfig from '@/next.config.mjs'
 import { experienceEntries, guideEntries, istDate, pageEntries, sitemapIndexXml, SITEMAP_SEGMENTS } from '@/lib/seo/sitemap'
 import { guides, getGuide } from '@/lib/seo/registry'
 import { NAKSHATRAALAY } from '@/lib/nakshatraalay-data'
-import { destinations, events, testimonials } from '@/lib/astroventure-data'
+import { destinations, events, eventsForDestination, getDestination, testimonials, WEEKENDS_AHEAD } from '@/lib/astroventure-data'
+import { slotEventJsonLd } from '@/lib/seo/event-schema'
 import { contactEventFor } from '@/lib/analytics'
 import { EXPLORE_LINKS } from '@/components/explore-links'
 
@@ -104,5 +107,47 @@ describe('contact tracking', () => {
     expect(contactEventFor('tel:+917581821834')).toBe('phone_click')
     expect(contactEventFor('mailto:contact@astriseducation.in')).toBe('email_click')
     expect(contactEventFor('/astronomy-club')).toBeNull()
+  })
+})
+
+describe('images', () => {
+  // Raised by scripts/optimize-images.mjs on 14 Dec 2026 (32.7 MB -> 16.1 MB).
+  // A new photo straight off a camera fails here: run that script on it.
+  const BUDGET_KB = 900
+  function* walk(dir: string): Generator<string> {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name)
+      if (e.isDirectory()) yield* walk(p)
+      else if (/\.(jpe?g|png|webp)$/i.test(e.name)) yield p
+    }
+  }
+
+  it(`keeps every image in public/ under ${BUDGET_KB} KB`, () => {
+    const heavy = [...walk('public')]
+      .map((f) => ({ f, kb: Math.round(statSync(f).size / 1024) }))
+      .filter((x) => x.kb > BUDGET_KB)
+      .map((x) => `${x.f} (${x.kb} KB)`)
+    expect(heavy).toEqual([])
+  })
+})
+
+describe('Sambhar Saturdays', () => {
+  const sambhar = getDestination('sambhar-lake')!
+  const slots = eventsForDestination('sambhar-lake')
+
+  it('always lists the next twelve Saturdays, like the booking form', () => {
+    expect(slots).toHaveLength(WEEKENDS_AHEAD)
+    for (const e of slots) expect(new Date(`${e.date}T12:00:00Z`).getUTCDay(), e.date).toBe(6)
+    expect(slots[0].date >= istDate()).toBe(true)
+  })
+
+  it('marks each Saturday up as a complete Event with real prices', () => {
+    const ld = slotEventJsonLd(slots[0], sambhar, 'https://www.astriseducation.in/astroventure-nights/sambhar-lake')
+    expect(ld.startDate).toBe(slots[0].date)
+    expect(ld.endDate > ld.startDate).toBe(true)
+    expect(ld.location.address.addressRegion).toBe('Rajasthan')
+    expect(ld.image[0]).toMatch(/^https:\/\//)
+    // Per person: tent shared (Rs 4,000) to a room alone (Rs 8,400), as charged.
+    expect(ld.offers).toMatchObject({ '@type': 'AggregateOffer', lowPrice: 4000, highPrice: 8400, priceCurrency: 'INR' })
   })
 })

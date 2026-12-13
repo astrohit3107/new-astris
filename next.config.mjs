@@ -29,9 +29,14 @@ const nextConfig = {
     ]
   },
 
+  // Type errors fail the build (turned back on 14 Dec 2026; the codebase
+  // type-checks clean, and a broken type is cheaper to catch here than live).
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
+  // Pages use plain <img> tags, so next/image optimisation would not apply.
+  // Source files are kept small instead: scripts/optimize-images.mjs, with a
+  // size budget enforced by lib/__tests__/seo-guardrails.test.ts.
   images: {
     unoptimized: true,
   },

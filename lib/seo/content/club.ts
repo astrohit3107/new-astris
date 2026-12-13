@@ -35,7 +35,7 @@ const HUB = 'astronomy-club-for-schools'
 
 const CLUB_EXPERIENCE: ExperienceLink = {
   label: 'Astronomy Club',
-  title: 'Astris Astronomy Club — a weekly club at zero cost to the school',
+  title: 'Astris Astronomy Club: a weekly club at zero cost to the school',
   detail:
     '32 weekly sessions a year for Grades 4–12, linked to NCERT chapters, with real telescopes, safe solar observing, take-home builds and three family sky-watches. The school gives a room and a slot; parents enrol directly with Astris.',
   href: '/astronomy-club',
@@ -43,7 +43,7 @@ const CLUB_EXPERIENCE: ExperienceLink = {
 
 const ASTROED_EXPERIENCE: ExperienceLink = {
   label: 'AstroEd',
-  title: 'AstroEd — a permanent Space Lab and curriculum',
+  title: 'AstroEd: a permanent Space Lab and curriculum',
   detail:
     'For schools ready to go further: a dedicated astronomy space on campus with a structured curriculum across Grades 4–12.',
   href: '/astroed',

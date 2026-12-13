@@ -68,7 +68,7 @@ export default function PartnersMarquee() {
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-foreground/60">
             From luxury hotels, universities and tourism boards to India&rsquo;s best-known travel
-            and hostel networks — we bring telescopes, astronomers and the night sky to their people.
+            and hostel networks, we bring telescopes, astronomers and the night sky to their people.
           </p>
         </div>
       </div>

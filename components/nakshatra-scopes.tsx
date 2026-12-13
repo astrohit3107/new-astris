@@ -43,7 +43,7 @@ export default function NakshatraScopes() {
             Nakshatra Scopes
           </h2>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl mx-auto">
-            Premium telescope solutions crafted for discovery and learning
+            Our own telescope brand, for schools, homes and first-time stargazers
           </p>
         </div>
 
@@ -74,28 +74,28 @@ export default function NakshatraScopes() {
 
           {/* Content section */}
           <div className={`space-y-8 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`} style={{ transitionDelay: '0.2s' }}>
-            {/* Premium badge */}
+            {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-foreground/10 border border-foreground/20">
-              <span className="text-sm font-bold text-foreground">PREMIUM OPTICS</span>
+              <span className="text-sm font-bold text-foreground">OUR TELESCOPES</span>
             </div>
 
             {/* Main heading for content */}
             <div className="space-y-4">
               <h3 className="text-3xl md:text-4xl font-black text-foreground leading-tight">
-                Experience <span className="text-foreground/70">Crystal Clear</span> Skies
+                See <span className="text-foreground/70">Saturn&rsquo;s rings</span> for yourself
               </h3>
               <p className="text-foreground/70 leading-relaxed font-light">
-                Nakshatra Scopes combines cutting-edge optical engineering with intuitive design, making astronomy accessible to everyone—from curious beginners to seasoned enthusiasts.
+                Nakshatra Scopes makes telescopes that are simple to set up and use, whether it is your first night out or your hundredth.
               </p>
             </div>
 
             {/* Features grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { label: 'Exceptional Optics', desc: 'Premium glass engineering' },
+                { label: 'Clear optics', desc: 'Sharp views of the Moon and planets' },
                 { label: 'Easy Assembly', desc: 'Tool-free setup' },
                 { label: 'Durable Build', desc: 'Built to last' },
-                { label: 'Expert Support', desc: '24/7 guidance' },
+                { label: 'Support', desc: 'Help choosing and using your telescope' },
               ].map((feature, idx) => (
                 <div 
                   key={feature.label}

@@ -277,7 +277,7 @@ export const destinations: Destination[] = [
         events: [
           { time: '16:00', title: 'Arrival & Welcome', detail: 'Check-in at the camp, chai and a briefing on the nights ahead.' },
           { time: '18:30', title: 'Night Sky Orientation', detail: 'Laser-guided tour of the visible constellations and planets.' },
-          { time: '20:00', title: 'First Telescope Session', detail: 'Moon, Saturn and Jupiter through our premium optics.' },
+          { time: '20:00', title: 'First Telescope Session', detail: 'Moon, Saturn and Jupiter through our telescopes.' },
           { time: '22:00', title: 'Astronomy Storytelling', detail: 'Myths and science of the night around the bonfire.' },
         ],
       },
@@ -324,7 +324,7 @@ export const destinations: Destination[] = [
     imageMobile: IMAGES.chitkulMobile,
     heroImage: IMAGES.chitkul,
     overview:
-      'Chitkul, the last inhabited village before the Tibetan border, sits at 3,450 m in the breathtaking Baspa Valley. With almost no artificial light for tens of kilometres, it offers some of the most pristine night skies accessible in India. Here the Milky Way is not a faint smudge but a luminous river bright enough to read by.',
+      'Chitkul, the last inhabited village before the Tibetan border, sits at 3,450 m in the Baspa Valley. With almost no artificial light for tens of kilometres, it offers some of the most pristine night skies accessible in India. Here the Milky Way is not a faint smudge but a luminous river bright enough to read by.',
     highlights: [
       'Bortle 2 sky — the galactic core in staggering detail',
       'Banks of the glacial Baspa river as our observing deck',
@@ -576,7 +576,7 @@ export const sampleItinerary: ItineraryDay[] = [
     events: [
       { time: 'Afternoon', title: 'Arrival & Welcome', detail: 'Check-in, refreshments and a briefing on the nights ahead.' },
       { time: 'Dusk', title: 'Night Sky Orientation', detail: 'A laser-guided tour of the visible constellations and planets.' },
-      { time: 'Evening', title: 'First Telescope Session', detail: 'Moon, Saturn and Jupiter through our premium optics.' },
+      { time: 'Evening', title: 'First Telescope Session', detail: 'Moon, Saturn and Jupiter through our telescopes.' },
       { time: 'Night', title: 'Astronomy Storytelling', detail: 'Myths and science of the night sky around the bonfire.' },
     ],
   },
@@ -661,7 +661,7 @@ export const experiences: Experience[] = [
   {
     title: 'Dark Sky Experience',
     description:
-      'Immerse yourself in genuine darkness — a rare and unforgettable sensation.',
+      'Stand in real darkness, something few people who live in a city ever get to do.',
     icon: 'Moon',
   },
 ]
@@ -736,15 +736,23 @@ export const galleryCategories = [
  *  Himalayan expeditions are hand-scheduled batches (listed explicitly below).
  *  The Rajasthan weekend escapes run EVERY weekend across the season, so their
  *  Saturday→Sunday slots are GENERATED from real calendar dates (never hand-typed
- *  weekdays) by `weekendSlots()`. To extend or shorten the season, edit
- *  WEEKEND_SEASON_START / WEEKEND_SEASON_END — no other change needed. Capacity
+ *  weekdays) by `weekendSlots()`: the next WEEKENDS_AHEAD Saturdays, cut off
+ *  at WEEKEND_SEASON_END when one is set. Capacity
  *  is a real number (30 seats); availability is not faked, so every generated
  *  weekend opens with all 30 seats until a booking backend is connected.
  * ------------------------------------------------------------------------- */
 
 /** Season window for the auto-generated Rajasthan weekend departures. */
 export const WEEKEND_SEASON_START = '2026-08-01'
-export const WEEKEND_SEASON_END = '2026-12-31'
+/**
+ * Optional hard stop for the season. Unset (14 Dec 2026): Sambhar runs every
+ * Saturday, and the booking form already sells the next twelve Saturdays, so
+ * the listing, calendar and event schema now show the same rolling twelve
+ * instead of running dry on 31 Dec. Set a date here to end a season.
+ */
+export const WEEKEND_SEASON_END: string | undefined = undefined
+/** How many Saturdays ahead are listed; matches the booking form. */
+export const WEEKENDS_AHEAD = 12
 
 interface WeekendSlotOpts {
   slug: DestinationSlug
@@ -769,12 +777,16 @@ export function weekendSlots({
   seasonEnd = WEEKEND_SEASON_END,
 }: WeekendSlotOpts): SlotEvent[] {
   const start = new Date(`${seasonStart}T12:00:00Z`)
-  const end = new Date(`${seasonEnd}T12:00:00Z`)
-  const now = new Date()
+  // Today in India, not UTC: after 18:30 IST the UTC date is a day behind.
+  const now = new Date(Date.now() + 5.5 * 3600_000)
   const cursor = new Date(Math.max(start.getTime(), now.getTime()))
   cursor.setUTCHours(12, 0, 0, 0)
   // Advance to the next Saturday (UTC day 6).
   while (cursor.getUTCDay() !== 6) cursor.setUTCDate(cursor.getUTCDate() + 1)
+  const rollingEnd = new Date(cursor.getTime() + (WEEKENDS_AHEAD - 1) * 7 * 86400_000)
+  const end = seasonEnd
+    ? new Date(Math.min(new Date(`${seasonEnd}T12:00:00Z`).getTime(), rollingEnd.getTime()))
+    : rollingEnd
 
   const fmt = (d: Date) =>
     d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' })

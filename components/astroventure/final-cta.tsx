@@ -31,7 +31,7 @@ export default function FinalCta({ label = 'Reserve Your Spot' }: { label?: stri
           The Universe <span className="italic text-[var(--av-gold)]">Is Waiting.</span>
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-balance text-base font-light leading-relaxed text-white/75 sm:text-lg">
-          Reserve your Astroventure Nights experience and witness the night sky like never before.
+          Reserve your Astroventure Nights place and see the night sky as it looks far from city lights.
         </p>
         <a
           href="#register"

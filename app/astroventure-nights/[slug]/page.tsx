@@ -1,4 +1,5 @@
-import { SITE_URL as CANONICAL_SITE_URL } from '@/lib/site-config'
+import { SITE_URL as CANONICAL_SITE_URL, absoluteUrl } from '@/lib/site-config'
+import { slotEventJsonLd } from '@/lib/seo/event-schema'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import DestinationHero from '@/components/astroventure/destination-hero'
@@ -98,7 +99,7 @@ export default async function DestinationPage({ params }: { params: Promise<Para
         '@type': 'TouristAttraction',
         name: `Astroventure Nights — ${destination.name}`,
         description: destination.overview,
-        image: destination.heroImage,
+        image: absoluteUrl(destination.heroImage),
         url,
         touristType: 'Astronomy & adventure travellers',
         address: {
@@ -120,17 +121,9 @@ export default async function DestinationPage({ params }: { params: Promise<Para
               })),
             }
           : {}),
-        ...(destEvents[0]
-          ? {
-              subjectOf: {
-                '@type': 'Event',
-                name: destEvents[0].batchName,
-                startDate: destEvents[0].date,
-                offers: { '@type': 'Offer', url: `${url}#book` },
-              },
-            }
-          : {}),
       },
+      // One Event per bookable date (Sambhar: the next twelve Saturdays).
+      ...(destination.archived ? [] : destEvents.map((e) => slotEventJsonLd(e, destination, url))),
       {
         '@type': 'FAQPage',
         mainEntity: faqItems.map((f) => ({

@@ -53,7 +53,7 @@ export default function NakshatraalayFeatured() {
 
           <p className="mt-5 text-pretty text-base leading-relaxed text-white/65">
             Our home under the stars is moving to a new location. Telescope nights, astrophotography
-            workshops and a room to stay in afterwards — all ready, and reopening as soon as the new
+            workshops and a room to stay in afterwards are all ready, and reopen as soon as the new
             site is. Until then, join us at Sambhar Lake every Saturday.
           </p>
 
