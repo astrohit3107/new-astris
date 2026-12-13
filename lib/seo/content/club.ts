@@ -22,8 +22,15 @@
  * ========================================================================== */
 
 import type { ExperienceLink, Guide, SeoCta, SeoFaq, SeoSection } from '@/lib/seo/types'
+import { NAKSHATRAALAY } from '@/lib/nakshatraalay-data'
 
-const UPDATED = '2026-10-26'
+const UPDATED = '2026-12-14'
+
+/**
+ * Nakshatraalay's status decides how the Gurgaon page talks about it. While
+ * the venue is relocating, the page must not say Astris "runs" it in Gurgaon.
+ */
+const NK_OPEN = NAKSHATRAALAY.status === 'open'
 const HUB = 'astronomy-club-for-schools'
 
 const CLUB_EXPERIENCE: ExperienceLink = {
@@ -166,7 +173,9 @@ const CITIES: City[] = [
       'Gurgaon’s schools span CBSE, ICSE, IB and Cambridge, often within a few kilometres of each other. The club handles all of them: one weekly theme, taught through NCERT chapters or the IB PYP, MYP and DP frameworks, depending on the school.',
     sky: [
       'On campus, Gurgaon shares Delhi’s bright Bortle 8–9 sky and its monsoon and winter haze. The difference is what lies just beyond the city: the Aravalli country to the south is noticeably darker and close enough that an evening sky-watch away from the city lights is a short trip rather than an expedition.',
-      'Astris runs Nakshatraalay, its own astronomy destination, in Gurgaon. That puts a ready-made observing site, with telescopes and educators, within reach of every Gurgaon school.',
+      NK_OPEN
+        ? 'Astris runs Nakshatraalay, its own astronomy destination, in Gurgaon. That puts a ready-made observing site, with telescopes and educators, within reach of every Gurgaon school.'
+        : 'Nakshatraalay, Astris’s own astronomy destination, is moving to a new location. Until it reopens, the club’s family sky-watches run on the school’s own campus.',
     ],
     seasons: [
       { window: 'October – November', suits: 'First sky-watch, the Moon and the bright planets' },
@@ -177,8 +186,9 @@ const CITIES: City[] = [
     local: [
       {
         title: 'Nakshatraalay',
-        detail:
-          'Astris’s own telescope destination in Gurgaon, used for school visits and evening observing.',
+        detail: NK_OPEN
+          ? 'Astris’s own telescope destination in Gurgaon, used for school visits and evening observing.'
+          : 'Astris’s own telescope destination, moving to a new location. School visits and evening observing resume when it reopens.',
       },
       {
         title: 'IB-ready mapping',
@@ -195,7 +205,9 @@ const CITIES: City[] = [
       {
         question: 'Is there somewhere near Gurgaon for a darker sky-watch?',
         answer:
-          'Yes. The Aravalli country south of the city is noticeably darker than Gurgaon itself, and Astris runs Nakshatraalay in Gurgaon as an observing destination for schools.',
+          NK_OPEN
+            ? 'Yes. The Aravalli country south of the city is noticeably darker than Gurgaon itself, and Astris runs Nakshatraalay in Gurgaon as an observing destination for schools.'
+            : 'Yes. The Aravalli country south of the city is noticeably darker than Gurgaon itself. Nakshatraalay, Astris’s observing destination for schools, is moving to a new location and will host school evenings again when it reopens.',
       },
     ],
     related: ['astronomy-education/gurgaon', 'stargazing/near-delhi', 'astronomy-stays/near-delhi'],

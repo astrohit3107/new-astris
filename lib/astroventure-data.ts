@@ -896,46 +896,28 @@ export const upcomingEvents = [...events]
 /* ---------------------------------------------------------------------------
  * 9. TESTIMONIALS  (placeholders — replace with real reviews)
  * ------------------------------------------------------------------------- */
+/**
+ * Guest reviews. EMPTY ON PURPOSE.
+ *
+ * The four quotes that used to sit here (Ananya Sharma, Rohan Mehta, Priya &
+ * Family, Vikram Nair) were template placeholders with stock avatars, not
+ * real guests, and were removed on 14 Dec 2026. Fake reviews break Google's
+ * spam policies and consumer-protection rules, and they cost trust.
+ *
+ * Only add a review here when you have the guest's own words and their OK to
+ * publish them. The section stays hidden while this list is empty.
+ */
 export const testimonials: {
   quote: string
   name: string
+  /** City · trip, e.g. 'Jaipur · Sambhar Lake, Nov 2026' */
   role: string
-  avatar: string
+  /** Optional real photo the guest agreed to; omit rather than use stock. */
+  avatar?: string
   rating: number
-}[] = [
-  {
-    quote:
-      'I have never seen so many stars in my life. Watching Saturn’s rings with my own eyes from a Himalayan meadow was pure magic.',
-    name: 'Ananya Sharma',
-    role: 'Bengaluru · Chitkul Expedition',
-    avatar: `${A}/icons/avatar-ananya-thumb.webp`,
-    rating: 5,
-  },
-  {
-    quote:
-      'The astrophotography session was worth the trip alone. The guides were patient, knowledgeable and genuinely passionate.',
-    name: 'Rohan Mehta',
-    role: 'Mumbai · Groshnam Deshang',
-    avatar: `${A}/icons/avatar-rohan-thumb.webp`,
-    rating: 5,
-  },
-  {
-    quote:
-      'Perfect for our family. The kids were glued to the telescope and the storytelling around the fire was unforgettable.',
-    name: 'Priya & Family',
-    role: 'Delhi · Kasol Nights',
-    avatar: `${A}/icons/avatar-priya-thumb.webp`,
-    rating: 5,
-  },
-  {
-    quote:
-      'A genuinely premium, well-organised experience. The dark skies of Chitkul are something every Indian should witness once.',
-    name: 'Vikram Nair',
-    role: 'Pune · Chitkul Expedition',
-    avatar: `${A}/icons/avatar-vikram-thumb.webp`,
-    rating: 5,
-  },
-]
+  /** Must be true: the guest agreed to publication. */
+  permission: true
+}[] = []
 
 /* ---------------------------------------------------------------------------
  * 10. FAQ

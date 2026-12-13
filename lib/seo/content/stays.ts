@@ -9,10 +9,10 @@
  *  their own pages under /nakshatraalay/[property] in the commercial layer,
  *  and these guides link to them.
  *
- *  NAKSHATRAALAY FACTS follow `lib/nakshatraalay-data.ts` exactly. The
- *  Gurgaon property status is `announced`, not `open`, with First Light on
- *  15 September 2026 and five rooms planned — so nothing here describes it
- *  as operating, and nothing implies a booking system that does not exist.
+ *  NAKSHATRAALAY FACTS follow `lib/nakshatraalay-data.ts` exactly. Since
+ *  17 Nov 2026 its status is `relocating`: the Gurgaon site closed and a new
+ *  location is due by about March 2027. Nothing here describes it as
+ *  operating, and nothing implies it can be booked.
  * ========================================================================== */
 
 import type { Guide } from '@/lib/seo/types'

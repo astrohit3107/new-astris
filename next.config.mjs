@@ -23,6 +23,9 @@ const nextConfig = {
       { source: '/astroventure-nights/terms', destination: '/terms', permanent: true },
       // Tijara retired 17 Nov 2026.
       { source: '/astroventure-nights/tijara', destination: '/astroventure-nights/sambhar-lake', permanent: true },
+      // The Nakshatraalay sky calendar duplicated the site calendar for the
+      // same coordinates. Merged 14 Dec 2026.
+      { source: '/sky-calendar', destination: '/stargazing-calendar/gurgaon', permanent: true },
     ]
   },
 

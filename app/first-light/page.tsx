@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PATH },
+  // A notify-me form that repeats the venue page. Kept for the form, out of
+  // the index so it does not compete with /nakshatraalay/gurgaon.
+  robots: { index: false, follow: true },
   keywords: [
     'stargazing near Delhi',
     'astronomy experience Delhi NCR',

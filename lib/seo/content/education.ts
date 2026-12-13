@@ -1116,9 +1116,9 @@ export const educationGuides: Guide[] = [
       },
       {
         label: 'School visits',
-        title: 'School astronomy visits at Nakshatraalay',
+        title: 'School astronomy visits',
         detail:
-          'Telescope sessions, night-sky education and hands-on space science shaped around a class group, its timings and its size.',
+          'Telescope sessions, night-sky education and hands-on space science shaped around a class group, its timings and its size, run at the school.',
         href: '/schools',
       },
     ],

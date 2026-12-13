@@ -22,7 +22,7 @@ export default function NakshatraalayNav({
   const links = [
     { href: '/nakshatraalay/gurgaon', label: 'Destination' },
     { href: '/experiences', label: 'Experiences' },
-    { href: '/sky-calendar', label: 'Sky calendar' },
+    { href: '/stargazing-calendar/gurgaon', label: 'Sky calendar' },
     { href: '/first-light', label: 'First Light' },
   ]
 

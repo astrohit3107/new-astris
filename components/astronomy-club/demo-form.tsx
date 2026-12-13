@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { CLOSE, FORM_GRADES, FORM_ROLES } from '@/lib/astronomy-club-data'
 import { CONTACT } from '@/lib/site-config'
 import { clubTrack } from './motion'
+import { trackConversion } from '@/lib/analytics'
 
 /**
  * The demo request, and the quote request. One form with a two-way switch:
@@ -120,6 +121,7 @@ export default function DemoForm() {
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string }
       if (!res.ok || !json.ok) throw new Error(json.error || 'Something went wrong.')
       clubTrack('club_form_submit', { role: f.role || 'unknown', kind })
+      trackConversion('generate_lead', { form: kind === 'quote' ? 'club_quote' : 'club_demo' })
       setStatus('done')
     } catch (err) {
       setStatus('error')

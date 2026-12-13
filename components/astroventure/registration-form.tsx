@@ -16,6 +16,7 @@ import {
 import SectionHeading from './section-heading'
 import ScrollReveal from './scroll-reveal'
 import { cn } from '@/lib/utils'
+import { trackConversion } from '@/lib/analytics'
 
 // Official Astris contact line — the same number used across the site
 // (footer, astrophotography). Do NOT use unrelated fallback numbers.
@@ -186,6 +187,7 @@ export default function RegistrationForm({
         }),
       }).catch(() => {})
 
+      trackConversion('generate_lead', { form: 'astroventure_registration' })
       setStatus('success')
       reset()
     } catch (e) {

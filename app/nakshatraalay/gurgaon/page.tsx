@@ -186,7 +186,7 @@ export default function NakshatraalayGurgaonPage() {
           </div>
 
           <Link
-            href="/sky-calendar"
+            href="/stargazing-calendar/gurgaon"
             className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--av-gold)] hover:underline"
           >
             See the best nights to come <ArrowRight size={14} />

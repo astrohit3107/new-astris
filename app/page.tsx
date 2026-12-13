@@ -5,6 +5,7 @@ import AstroventureLineup from '@/components/astroventure-lineup'
 import NakshatraalayFeatured from '@/components/nakshatraalay-featured'
 import NakshatraalayPopup from '@/components/nakshatraalay-popup'
 import ProgramTeasers from '@/components/program-teasers'
+import ExploreLinks from '@/components/explore-links'
 import NakshatraScopes from '@/components/nakshatra-scopes'
 import PartnersMarquee from '@/components/partners-marquee'
 import WhyAstris from '@/components/why-astris'
@@ -20,6 +21,7 @@ export default function Home() {
       <AstroventureLineup />
       <NakshatraalayFeatured />
       <ProgramTeasers />
+      <ExploreLinks />
       <NakshatraScopes />
       <PartnersMarquee />
       <WhyAstris />
