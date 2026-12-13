@@ -713,7 +713,7 @@ export default function AstronomyClubPage() {
                         {i === 0 && (
                           <img
                             src="/partners/isro-logo.webp"
-                            alt="ISRO — Indian Space Research Organisation"
+                            alt="ISRO, the Indian Space Research Organisation"
                             width={500}
                             height={473}
                             loading="lazy"

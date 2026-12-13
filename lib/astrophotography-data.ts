@@ -29,7 +29,7 @@ export const ASTRO = {
     'Join a six-day immersive expedition to learn Milky Way photography, deep-space imaging, star trails, timelapse creation, landscape composition, and professional post-processing under some of India’s darkest skies.',
 
   /** Marketing positioning line used across the page. */
-  positioning: 'A Premium Astrophotography Masterclass & Adventure',
+  positioning: 'A Six-Day Astrophotography Masterclass in Ladakh',
 
   /** Duration */
   days: 6,
@@ -264,8 +264,8 @@ export const astroWhy: AstroFeature[] = [
     icon: 'Sparkles',
   },
   {
-    title: 'Premium Travel Experience',
-    description: 'Curated stays, seamless logistics and a considered pace at high altitude.',
+    title: 'Comfortable Travel',
+    description: 'Good stays, logistics handled for you, and an unhurried pace at high altitude.',
     icon: 'BedDouble',
   },
   {
@@ -632,13 +632,13 @@ export interface AstroKitItem {
 }
 
 export const astroKit: AstroKitItem[] = [
-  { title: 'Expedition Certificate', description: 'A premium certificate marking your expedition.', icon: 'Award' },
+  { title: 'Expedition Certificate', description: 'A certificate marking your expedition.', icon: 'Award' },
   { title: 'Astrophotography Field Guide', description: 'A reference for shooting the night sky in the field.', icon: 'BookOpen' },
   { title: 'Night Sky Planning Guide', description: 'Plan Milky Way, deep-sky and trail sessions like a pro.', icon: 'Moon' },
   { title: 'Editing Workflow PDF', description: 'The complete post-processing pipeline, step by step.', icon: 'FileText' },
-  { title: 'Exclusive Lightroom Presets', description: 'Curated presets to jump-start your night-sky edits.', icon: 'SlidersHorizontal' },
+  { title: 'Exclusive Lightroom Presets', description: 'Lightroom presets to give your night-sky edits a head start.', icon: 'SlidersHorizontal' },
   { title: 'Observation Logbook', description: 'Record objects, settings and notes from each night.', icon: 'NotebookPen' },
-  { title: 'Astroventure Merchandise', description: 'Curated apparel and accessories from the expedition.', icon: 'Shirt' },
+  { title: 'Astroventure Merchandise', description: 'Apparel and accessories from the expedition.', icon: 'Shirt' },
   { title: 'Digital Resource Library', description: 'A growing library of tutorials, references and assets.', icon: 'FolderDown' },
   { title: 'Community Access', description: 'Join a private community of Astroventure photographers.', icon: 'Users' },
   { title: 'Personal Image Review Session', description: 'A one-on-one review of your finished portfolio.', icon: 'MessageSquare' },

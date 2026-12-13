@@ -19,8 +19,8 @@ export default function AstroventureLineup() {
             More ways to chase a dark sky
           </h2>
           <p className="mt-3 text-pretty text-sm leading-relaxed text-foreground/60 sm:text-base">
-            From our flagship Himalayan expedition to affordable Rajasthan weekend escapes and a
-            hands-on deep-sky imaging workshop — pick the Astroventure that fits your night.
+            Himalayan expeditions, Saturday nights at Sambhar Lake in Rajasthan, and a hands-on
+            deep-sky imaging workshop. Pick the one that fits your night.
           </p>
         </div>
 

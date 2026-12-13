@@ -12,7 +12,7 @@ export default function AstroWhy() {
         <SectionHeading
           eyebrow="Why This Expedition"
           title={<>A workshop unlike any other</>}
-          subtitle="Eight reasons this is a premium expedition, not a standard photography tour."
+          subtitle="Eight things this expedition gives you that a standard photography tour does not."
         />
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

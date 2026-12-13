@@ -109,7 +109,7 @@ export default function NakshatraalayPopup() {
             Delhi NCR, look up.
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-white/60">
-            Our first home under the stars opens{opensLabel ? ` on ${opensLabel}` : ' soon'} — telescope
+            Our first home under the stars opens{opensLabel ? ` on ${opensLabel}` : ' soon'}: telescope
             nights, astrophotography and a room to stay in afterwards.
           </p>
 

@@ -18,9 +18,9 @@ export const ASTROED = {
   positioning: 'Space Lab + Astronomy Curriculum for Schools',
   /** One-line summary used on the homepage teaser. */
   teaser:
-    'A permanent Space Lab and a year-long astronomy curriculum, built into the school — so students learn to read the sky, not just glance at it.',
+    'A permanent Space Lab and a year-long astronomy curriculum, built into the school, so students learn to read the sky, not just glance at it.',
   heroLead:
-    'AstroEd puts a working Space Lab inside your school and wraps a structured, year-long astronomy curriculum around it. Students move from their first look through a telescope to understanding what they are actually seeing — across Grades 4 to 12, guided by trained astronomy educators using professional equipment.',
+    'AstroEd puts a working Space Lab inside your school and wraps a structured, year-long astronomy curriculum around it. Students move from their first look through a telescope to understanding what they are actually seeing, across Grades 4 to 12, guided by trained astronomy educators using professional equipment.',
   heroSupport:
     'It is built for schools that want astronomy to be part of the academic year, not a single assembly-hall event.',
   path: '/astroed',
@@ -33,7 +33,7 @@ export const ASTROED_IDEA = {
   eyebrow: 'The idea',
   title: 'A telescope is a moment. Understanding the sky is an education.',
   body: [
-    'Most schools meet astronomy once — a visiting telescope, a crowded queue, a few seconds at the eyepiece, and it is over. Students remember the novelty, not the science.',
+    'Most schools meet astronomy once: a visiting telescope, a crowded queue, a few seconds at the eyepiece, and it is over. Students remember the novelty, not the science.',
     'AstroEd is built the other way round. The equipment stays. The curriculum runs through the year. Observation is tied to what students are learning in class, so the night sky becomes a place they can navigate rather than a photograph they were shown.',
   ],
 } as const
@@ -49,7 +49,7 @@ export const ASTROED_OFFERINGS: AstroEdOffering[] = [
   {
     title: 'Space Lab',
     description:
-      'A dedicated astronomy space inside the school, equipped for observation and hands-on work — the physical home of the programme.',
+      'A dedicated astronomy space inside the school, equipped for observation and hands-on work. It is the physical home of the programme.',
     icon: 'Building2',
   },
   {
@@ -105,7 +105,7 @@ export const ASTROED_CURRICULUM: CurriculumStage[] = [
     stage: '01',
     title: 'Foundation',
     description:
-      'Getting oriented: scale, motion, day and night, seasons — the mental model everything else rests on.',
+      'Getting oriented: scale, motion, day and night, and seasons. This is the mental model everything else rests on.',
   },
   {
     stage: '02',
@@ -123,7 +123,7 @@ export const ASTROED_CURRICULUM: CurriculumStage[] = [
     stage: '04',
     title: 'Deep Sky',
     description:
-      'Beyond the solar system — star clusters, nebulae and galaxies, and what their light tells us.',
+      'Beyond the solar system: star clusters, nebulae and galaxies, and what their light tells us.',
   },
   {
     stage: '05',
@@ -135,7 +135,7 @@ export const ASTROED_CURRICULUM: CurriculumStage[] = [
     stage: '06',
     title: 'Projects',
     description:
-      'Students run their own observation and science projects — the point the programme has been building towards.',
+      'Students run their own observation and science projects, the point the whole programme builds towards.',
   },
 ]
 

@@ -17,8 +17,8 @@ export default function TelescopeGallery() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="The instruments"
-          title="Premium Optics, Pristine Skies"
-          subtitle="We carry research-grade telescopes and tracking mounts into the mountains so you can see the cosmos in breathtaking detail."
+          title="Proper Telescopes, Dark Skies"
+          subtitle="We carry research-grade telescopes and tracking mounts into the mountains, so you see faint galaxies and nebulae in real detail."
         />
 
         {/* Feature image + equipment list */}
@@ -27,7 +27,7 @@ export default function TelescopeGallery() {
             <div className="group relative overflow-hidden rounded-3xl border border-white/10">
               <img
                 src={IMAGES.telescopeHero}
-                alt="A premium telescope set up under the night sky"
+                alt="A telescope set up under the night sky"
                 loading="lazy"
                 className="h-[420px] w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105 sm:h-[520px]"
               />

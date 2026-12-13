@@ -55,11 +55,13 @@ export async function generateMetadata({
       siteName: SITE.name,
       locale: SITE.locale,
       modifiedTime: guide.updated,
+      images: [{ url: `/og/guides/${guide.slug}`, width: 1200, height: 630, alt: guide.h1 }],
     },
     twitter: {
       card: 'summary_large_image',
       title: guide.title,
       description: guide.description,
+      images: [`/og/guides/${guide.slug}`],
     },
     robots: { index: true, follow: true },
   }

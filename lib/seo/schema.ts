@@ -13,7 +13,8 @@
  *                     visibly on the page. Invisible FAQ markup is a
  *                     violation, not an optimisation.
  *
- *  Deliberately NOT emitted: Event (no invented dates), Product/Offer (no
+ *  Deliberately NOT emitted here: Event (real trip dates get Event markup on
+ *  the trip pages, from lib/seo/event-schema.ts), Product/Offer (no
  *  invented prices), Review or AggregateRating (there are no reviews), and
  *  author Person markup (no fabricated author profiles). The publisher is the
  *  Organization already defined in the root layout, referenced by @id so the
@@ -47,7 +48,8 @@ export function guideJsonLd(guide: Guide) {
       publisher: { '@id': ORG_ID },
       // The organisation is the author. No invented bylines.
       author: { '@id': ORG_ID },
-      image: absoluteUrl(SITE.ogImage),
+      // The guide's own preview card (app/og/guides), not the logo.
+      image: absoluteUrl(`/og/guides/${guide.slug}`),
     },
     {
       '@type': 'BreadcrumbList',

@@ -52,9 +52,9 @@ export default function AstroHero() {
           className="animate-fade-in-up mx-auto mt-6 max-w-2xl text-balance text-base font-light leading-relaxed text-white/80 sm:text-lg"
           style={{ animationDelay: '0.2s' }}
         >
-          Experience the Himalayas through the lens of astronomy. Explore pristine dark skies,
-          observe celestial wonders through powerful telescopes, and create unforgettable memories
-          under the stars.
+          Stargazing trips to dark skies in the Himalayas and Rajasthan. See the Milky Way with your
+          own eyes, look at planets and star clusters through proper telescopes, and learn the sky
+          from people who observe it every week.
         </p>
 
         <div

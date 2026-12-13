@@ -11,6 +11,7 @@ import Testimonials from '@/components/astroventure/testimonials'
 import Faq from '@/components/astroventure/faq'
 import FinalCta from '@/components/astroventure/final-cta'
 import { SITE, activeDestinations, destinations, upcomingEvents, faqs } from '@/lib/astroventure-data'
+import { slotEventJsonLd } from '@/lib/seo/event-schema'
 import { SITE_URL as CANONICAL_SITE_URL } from '@/lib/site-config'
 
 // Canonical production domain — see lib/site-config.ts
@@ -37,31 +38,9 @@ function StructuredData() {
           name: `${d.name}, ${d.valley}`,
         })),
       },
-      ...upcomingEvents.map((e) => {
+      ...upcomingEvents.flatMap((e) => {
         const dest = destinations.find((d) => d.slug === e.destinationSlug)
-        return {
-          '@type': 'Event',
-          name: e.batchName,
-          startDate: e.date,
-          eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-          eventStatus:
-            e.status === 'soldout'
-              ? 'https://schema.org/EventScheduled'
-              : 'https://schema.org/EventScheduled',
-          location: {
-            '@type': 'Place',
-            name: `${dest?.name}, ${dest?.valley}`,
-            address: { '@type': 'PostalAddress', addressCountry: 'IN' },
-          },
-          offers: {
-            '@type': 'Offer',
-            availability:
-              e.status === 'soldout'
-                ? 'https://schema.org/SoldOut'
-                : 'https://schema.org/InStock',
-            url: `${SITE_URL}/astroventure-nights#book`,
-          },
-        }
+        return dest ? [slotEventJsonLd(e, dest, `${SITE_URL}/astroventure-nights/${dest.slug}`)] : []
       }),
       {
         '@type': 'FAQPage',
@@ -81,6 +60,10 @@ function StructuredData() {
     />
   )
 }
+
+// Rebuilt every six hours so a Saturday that has passed drops out of the
+// listing and its Event schema the same day.
+export const revalidate = 21600
 
 export default function AstroventureNightsPage() {
   return (

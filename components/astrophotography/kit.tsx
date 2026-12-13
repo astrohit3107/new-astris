@@ -13,7 +13,7 @@ export default function AstroKit() {
         <SectionHeading
           eyebrow="Astroventure Takeaway Kit"
           title={<>You leave with more than images</>}
-          subtitle="Every participant returns home with a curated kit to keep learning and creating."
+          subtitle="Every participant takes home a kit to keep learning and shooting after the trip."
         />
 
         <div className="mt-14 grid gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-5">

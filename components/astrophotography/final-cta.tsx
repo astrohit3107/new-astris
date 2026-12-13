@@ -20,13 +20,12 @@ export default function AstroFinalCta() {
 
       <div className="relative z-10 mx-auto max-w-3xl px-5 py-24 text-center">
         <h2 className="font-display text-balance text-4xl font-semibold leading-tight tracking-tight text-white sm:text-6xl">
-          Capture the Universe
-          <span className="block italic text-[var(--av-gold)]">Like Never Before</span>
+          Photograph the Milky Way
+          <span className="block italic text-[var(--av-gold)]">From Ladakh</span>
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-pretty text-base font-light leading-relaxed text-white/75 sm:text-lg">
-          Experience the Himalayas through the lens of a professional astrophotographer. Learn to
-          create breathtaking images of the Milky Way, galaxies, nebulae and pristine night
-          landscapes while travelling through some of the darkest skies in the world.
+          Travel the Himalayas with a working astrophotographer and learn to photograph the Milky
+          Way, galaxies, nebulae and night landscapes under some of the darkest skies in the world.
         </p>
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">

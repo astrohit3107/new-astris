@@ -1,0 +1,302 @@
+{
+  "lib/seo/content/astrophotography.ts": {
+    "emDash": 86,
+    "phrases": 1
+  },
+  "lib/seo/content/stargazing.ts": {
+    "emDash": 69,
+    "phrases": 3
+  },
+  "lib/seo/content/education.ts": {
+    "emDash": 61,
+    "phrases": 1
+  },
+  "lib/nakshatraalay-data.ts": {
+    "emDash": 41,
+    "phrases": 0
+  },
+  "lib/seo/content/stays.ts": {
+    "emDash": 26,
+    "phrases": 1
+  },
+  "lib/seo/content/resorts.ts": {
+    "emDash": 24,
+    "phrases": 0
+  },
+  "lib/workshop-delhi-data.ts": {
+    "emDash": 22,
+    "phrases": 0
+  },
+  "app/terms/page.tsx": {
+    "emDash": 15,
+    "phrases": 0
+  },
+  "lib/astroventure-data.ts": {
+    "emDash": 14,
+    "phrases": 0
+  },
+  "lib/astrophotography-data.ts": {
+    "emDash": 13,
+    "phrases": 0
+  },
+  "app/privacy-policy/page.tsx": {
+    "emDash": 10,
+    "phrases": 0
+  },
+  "app/world-space-week-2026/page.tsx": {
+    "emDash": 10,
+    "phrases": 0
+  },
+  "components/nakshatraalay/reservation-form.tsx": {
+    "emDash": 10,
+    "phrases": 0
+  },
+  "app/api/reservations/confirm/route.ts": {
+    "emDash": 9,
+    "phrases": 0
+  },
+  "app/nakshatraalay/gurgaon/page.tsx": {
+    "emDash": 9,
+    "phrases": 0
+  },
+  "components/astrophotography/booking.tsx": {
+    "emDash": 9,
+    "phrases": 0
+  },
+  "lib/world-space-week.ts": {
+    "emDash": 9,
+    "phrases": 0
+  },
+  "app/api/reservations/webhook/route.ts": {
+    "emDash": 8,
+    "phrases": 0
+  },
+  "components/astroventure/registration-form.tsx": {
+    "emDash": 8,
+    "phrases": 0
+  },
+  "app/stargazing-calendar/methodology/page.tsx": {
+    "emDash": 7,
+    "phrases": 0
+  },
+  "lib/policies.ts": {
+    "emDash": 7,
+    "phrases": 0
+  },
+  "app/contact/page.tsx": {
+    "emDash": 6,
+    "phrases": 0
+  },
+  "app/rescheduling-policy/page.tsx": {
+    "emDash": 6,
+    "phrases": 0
+  },
+  "lib/notify.ts": {
+    "emDash": 6,
+    "phrases": 0
+  },
+  "lib/site-config.ts": {
+    "emDash": 6,
+    "phrases": 0
+  },
+  "app/api/club-demo/route.ts": {
+    "emDash": 5,
+    "phrases": 0
+  },
+  "app/cancellation-policy/page.tsx": {
+    "emDash": 5,
+    "phrases": 0
+  },
+  "components/nakshatraalay/enquiry-wizard.tsx": {
+    "emDash": 5,
+    "phrases": 0
+  },
+  "components/nakshatraalay/first-light-signup.tsx": {
+    "emDash": 5,
+    "phrases": 0
+  },
+  "app/api/register/route.ts": {
+    "emDash": 4,
+    "phrases": 0
+  },
+  "components/workshop-delhi/booking.tsx": {
+    "emDash": 4,
+    "phrases": 0
+  },
+  "lib/seo/registry.ts": {
+    "emDash": 4,
+    "phrases": 0
+  },
+  "app/astroventure-nights/[slug]/page.tsx": {
+    "emDash": 3,
+    "phrases": 0
+  },
+  "app/experiences/[slug]/page.tsx": {
+    "emDash": 3,
+    "phrases": 0
+  },
+  "app/first-light/page.tsx": {
+    "emDash": 3,
+    "phrases": 0
+  },
+  "components/astrophotography/intro.tsx": {
+    "emDash": 3,
+    "phrases": 0
+  },
+  "components/nakshatraalay/sky-calendar-interactive.tsx": {
+    "emDash": 3,
+    "phrases": 0
+  },
+  "components/stargazing-calendar/calendar.tsx": {
+    "emDash": 3,
+    "phrases": 0
+  },
+  "components/workshop-delhi/sections.tsx": {
+    "emDash": 3,
+    "phrases": 0
+  },
+  "lib/ephemeris.ts": {
+    "emDash": 3,
+    "phrases": 0
+  },
+  "lib/reservations.ts": {
+    "emDash": 3,
+    "phrases": 0
+  },
+  "app/astroventure-astrophotography/layout.tsx": {
+    "emDash": 2,
+    "phrases": 0
+  },
+  "app/delhi-deep-sky-astrophotography-workshop/layout.tsx": {
+    "emDash": 2,
+    "phrases": 0
+  },
+  "app/experiences/page.tsx": {
+    "emDash": 2,
+    "phrases": 0
+  },
+  "app/stargazing-calendar/page.tsx": {
+    "emDash": 2,
+    "phrases": 0
+  },
+  "components/astrophotography/student-gallery.tsx": {
+    "emDash": 2,
+    "phrases": 0
+  },
+  "components/astroventure/calendar.tsx": {
+    "emDash": 2,
+    "phrases": 0
+  },
+  "components/astroventure/college-cta.tsx": {
+    "emDash": 2,
+    "phrases": 0
+  },
+  "components/astroventure/destination-hero.tsx": {
+    "emDash": 2,
+    "phrases": 0
+  },
+  "components/astroventure/pricing.tsx": {
+    "emDash": 2,
+    "phrases": 0
+  },
+  "components/astroventure/saturday-sky.tsx": {
+    "emDash": 2,
+    "phrases": 0
+  },
+  "app/api/reservations/health/route.ts": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "app/astroventure-astrophotography/page.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "app/delhi-deep-sky-astrophotography-workshop/page.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "app/guides/page.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "app/not-found.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astrophotography/equipment.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astrophotography/footer.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astrophotography/kit.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astrophotography/portfolio.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astrophotography/pricing.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astrophotography/route.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astroventure/book-slots.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astroventure/destination-showcase.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astroventure/footer.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astroventure/itinerary.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astroventure/photo-gallery.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astroventure/related-destinations.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/astroventure/telescope-gallery.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "components/workshop-delhi/footer.tsx": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "lib/astroventure-experiences.ts": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "lib/availability.ts": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "lib/bookables.ts": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "lib/sambhar-booking.ts": {
+    "emDash": 1,
+    "phrases": 0
+  },
+  "lib/sheets.ts": {
+    "emDash": 1,
+    "phrases": 0
+  }
+}

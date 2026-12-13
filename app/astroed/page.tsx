@@ -65,7 +65,7 @@ export default function AstroEdPage() {
       {
         '@type': 'Service',
         '@id': `${SITE_URL}${ASTROED_SEO.path}#service`,
-        name: 'AstroEd — Space Lab & Astronomy Curriculum for Schools',
+        name: 'AstroEd: Space Lab & Astronomy Curriculum for Schools',
         serviceType: 'School astronomy programme',
         description: ASTROED_SEO.description,
         url: `${SITE_URL}${ASTROED_SEO.path}`,
@@ -81,7 +81,7 @@ export default function AstroEdPage() {
         // invented cohort dates or a price we do not publish.
         '@type': 'Course',
         '@id': `${SITE_URL}${ASTROED_SEO.path}#course`,
-        name: 'AstroEd — Space Lab & Astronomy Curriculum for Schools',
+        name: 'AstroEd: Space Lab & Astronomy Curriculum for Schools',
         description: ASTROED_SEO.description,
         url: `${SITE_URL}${ASTROED_SEO.path}`,
         provider: { '@id': `${SITE_URL}/#organization` },
@@ -208,7 +208,7 @@ export default function AstroEdPage() {
               <SectionHead
                 eyebrow="What schools get"
                 title="The programme, end to end"
-                lede="Infrastructure, curriculum and delivery — designed to run through the academic year rather than as a one-off visit."
+                lede="Infrastructure, curriculum and delivery, designed to run through the whole academic year rather than as a one-off visit."
               />
             </Reveal>
 
@@ -291,7 +291,7 @@ export default function AstroEdPage() {
                   Equipment that stays in the building
                 </h2>
                 <p className="mt-5 text-pretty text-base leading-relaxed text-foreground/65">
-                  The Space Lab is the physical home of the programme — a dedicated astronomy space
+                  The Space Lab is the physical home of the programme: a dedicated astronomy space
                   with professional telescopes for night-sky and safe solar observation, room for
                   hands-on work, and the equipment students need to run their own projects.
                 </p>

@@ -60,7 +60,7 @@ export default function AstroTrainPage() {
       {
         '@type': 'Service',
         '@id': `${SITE_URL}${ASTROTRAIN_SEO.path}#service`,
-        name: 'AstroTrain — Astronomy Experiences for Properties',
+        name: 'AstroTrain: Astronomy Experiences for Properties',
         serviceType: 'Astronomy experience enablement for hospitality',
         description: ASTROTRAIN_SEO.description,
         url: `${SITE_URL}${ASTROTRAIN_SEO.path}`,
@@ -170,7 +170,7 @@ export default function AstroTrainPage() {
               <SectionHead
                 eyebrow="What AstroTrain does"
                 title="Equipment, people and the knowledge to run it"
-                lede="The parts that make an astronomy experience work night after night — not just on the launch evening."
+                lede="The parts that make an astronomy experience work night after night, not just on the launch evening."
               />
             </Reveal>
 

@@ -5,23 +5,23 @@ export default function WhyAstris() {
   const reasons = [
     {
       icon: Lightbulb,
-      title: 'Multi-Vertical Expertise',
-      description: 'Education, tourism, infrastructure, and hardware expertise in one partner',
+      title: 'Four kinds of work, one team',
+      description: 'School clubs and space labs, stargazing trips, resort sky sessions, and our own telescopes',
     },
     {
       icon: Users,
-      title: 'Execution Partner',
-      description: '15+ years transforming ideas into scalable astronomical experiences',
+      title: 'We run it, not just plan it',
+      description: '15+ years of experience turning an idea into a programme that runs every week',
     },
     {
       icon: Zap,
-      title: 'Long-Term Commitment',
-      description: 'Ecosystem builders supporting your institution for years to come',
+      title: 'We stay after the launch',
+      description: 'Schools and resorts keep working with us year after year, not just for an opening event',
     },
     {
       icon: Award,
-      title: 'Large-Scale Impact',
-      description: '100+ schools, 10+ resorts, 50,000+ students annually',
+      title: 'Proven at scale',
+      description: '100+ schools, 10+ resorts and 50,000+ students a year',
     },
   ]
 
@@ -34,7 +34,7 @@ export default function WhyAstris() {
             Why Astris Space?
           </h2>
           <p className="text-sm md:text-base text-foreground/70 max-w-2xl font-light">
-            Your partner in building an experiential ecosystem that inspires wonder and discovery through astronomy.
+            One team for school astronomy programmes, stargazing trips, resort sky sessions and telescopes.
           </p>
         </div>
 
@@ -74,7 +74,7 @@ export default function WhyAstris() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="space-y-1 text-center">
               <p className="text-2xl md:text-3xl font-black text-foreground">5+</p>
-              <p className="text-xs md:text-sm text-foreground/70 leading-tight">Years</p>
+              <p className="text-xs md:text-sm text-foreground/70 leading-tight">Years as Astris</p>
             </div>
             <div className="space-y-1 text-center">
               <p className="text-2xl md:text-3xl font-black text-foreground">100+</p>
@@ -101,34 +101,34 @@ export default function WhyAstris() {
           </p>
           <img
             src="/partners/isro-logo.webp"
-            alt="ISRO — Indian Space Research Organisation"
+            alt="ISRO, the Indian Space Research Organisation"
             className="h-20 w-auto object-contain"
           />
           <p className="text-base md:text-lg font-bold text-foreground">Official ISRO Space Tutor</p>
           <p className="max-w-xl text-sm font-light text-foreground/70">
-            Astris Space is an affiliated ISRO Space Tutor — bringing authentic,
-            space-agency-backed astronomy education to schools, resorts and explorers across India.
+            Astris Space is an affiliated ISRO Space Tutor, teaching astronomy to schools,
+            resorts and travellers across India.
           </p>
         </div>
 
         {/* Key values */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Card className="bg-secondary border-foreground/20 p-8 hover:border-foreground/40 transition-all duration-500 hover:shadow-lg hover:shadow-foreground/10 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-            <h4 className="text-lg font-bold text-foreground mb-3">Mission-Driven</h4>
+            <h4 className="text-lg font-bold text-foreground mb-3">Why we do it</h4>
             <p className="text-foreground/70 font-light">
-              Every program is designed with one goal: inspire curiosity and foster lifelong learners passionate about astronomy and space science.
+              Every programme has one aim: get students looking up and asking questions about the sky, and keep them asking.
             </p>
           </Card>
           <Card className="bg-secondary border-foreground/20 p-8 hover:border-foreground/40 transition-all duration-500 hover:shadow-lg hover:shadow-foreground/10 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-            <h4 className="text-lg font-bold text-foreground mb-3">Premium Quality</h4>
+            <h4 className="text-lg font-bold text-foreground mb-3">Real telescopes, trained people</h4>
             <p className="text-foreground/70 font-light">
-              From expert instructors to world-class equipment, we maintain the highest standards in every aspect of our work.
+              Every session is led by trained instructors with proper telescopes, so the sky is the lesson.
             </p>
           </Card>
           <Card className="bg-secondary border-foreground/20 p-8 hover:border-foreground/40 transition-all duration-500 hover:shadow-lg hover:shadow-foreground/10 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-            <h4 className="text-lg font-bold text-foreground mb-3">Innovation First</h4>
+            <h4 className="text-lg font-bold text-foreground mb-3">Hands-on first</h4>
             <p className="text-foreground/70 font-light">
-              We blend cutting-edge technology, VR experiences, and hands-on learning to make astronomy accessible and unforgettable.
+              Telescope time, VR sessions and hands-on activities, so students learn astronomy by doing it.
             </p>
           </Card>
         </div>
