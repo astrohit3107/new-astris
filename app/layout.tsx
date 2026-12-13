@@ -2,6 +2,7 @@ import React from "react"
 import type { Metadata } from 'next'
 import { Inter, Fraunces, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import GoogleAnalytics from '@/components/google-analytics'
 import { ThemeProvider } from '@/components/theme-provider'
 import { SITE, SITE_URL, absoluteUrl, LEGAL_ENTITY, REGISTERED_OFFICE } from '@/lib/site-config'
 import './globals.css'
@@ -174,6 +175,7 @@ export default function RootLayout({
           {children}
         </ThemeProvider>
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   )

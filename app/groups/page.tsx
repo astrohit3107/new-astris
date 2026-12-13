@@ -1,12 +1,20 @@
 import type { Metadata } from 'next'
 
-import { NAKSHATRAALAY, groupHref, POLICIES } from '@/lib/nakshatraalay-data'
+import { whatsappHref } from '@/lib/site-config'
 import LeadPage from '@/components/nakshatraalay/lead-page'
 
+/**
+ * /groups — astronomy evenings for teams and private groups.
+ *
+ * Until 14 Dec 2026 this sold group nights at Nakshatraalay, which is
+ * relocating. Groups now come to a Saturday at Sambhar Lake, or we bring the
+ * telescopes and astronomers to their venue, as we already do for hotels,
+ * universities and travel networks.
+ */
 const PATH = '/groups'
 const TITLE = 'Group & Corporate Astronomy Experiences near Delhi'
 const DESCRIPTION =
-  'Dedicated astronomy nights for company teams, photography communities and private groups at Nakshatraalay.'
+  'Astronomy evenings for company teams, photography groups and private groups: a Saturday at Sambhar Lake, or our telescopes and astronomers at your venue.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -17,21 +25,30 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
 
+const groupHref = whatsappHref(
+  "Hello Astris Space, I'd like to plan a group astronomy evening.\n\nOrganisation:\nGroup size:\nPreferred date:\nAt Sambhar Lake or at our venue:",
+)
+
 export default function GroupsPage() {
   return (
     <LeadPage
-      eyebrow={NAKSHATRAALAY.name}
+      eyebrow="Astris Space · For groups"
       heading="Bring your team under the stars"
-      intro="A night of real astronomy is a better offsite than another conference room — and people remember the first time they see Saturn properly. We build the evening around your group."
+      intro="A night at the telescope works as an offsite, a club outing or a celebration. Bring your group to a Saturday at Sambhar Lake, or we bring the telescopes and astronomers to you."
       points={[
-        { title: 'Company teams', detail: 'An evening that works as an offsite: guided observation, plenty of telescope time, and space to actually talk to each other.' },
-        { title: 'Photography groups', detail: 'A dark-sky night built for cameras, with guidance for people who already shoot and want to shoot the sky.' },
-        { title: 'Private groups', detail: 'Friends, families, societies — the night paced for the people in it rather than a fixed script.' },
-        { title: 'Built around your date', detail: 'Tell us when you want to come and we will tell you honestly what the Moon is doing that night.' },
+        {
+          title: 'Sambhar Lake, any Saturday',
+          detail: 'Dinner, four to five hours at the telescope under a dark rural sky, a night’s stay and breakfast. Book seats for the whole group.',
+          href: '/astroventure-nights/sambhar-lake',
+        },
+        { title: 'At your venue', detail: 'Telescopes, astronomers and a guided session at your hotel, campus or offsite location.' },
+        { title: 'Photography groups', detail: 'A night built for cameras, with guidance for people who already shoot and want to shoot the sky.' },
+        { title: 'Built around your date', detail: 'Tell us when you want to go and we will tell you honestly what the Moon is doing that night.' },
       ]}
-      ctaLabel="Plan a group experience"
+      ctaLabel="Plan a group evening"
       ctaHref={groupHref}
-      footnote={POLICIES.weather}
+      backHref="/"
+      backLabel="Astris Space"
     />
   )
 }

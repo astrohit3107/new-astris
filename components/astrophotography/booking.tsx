@@ -17,6 +17,7 @@ import {
 import { ASTRO, ASTRO_CONTACT, astroPricing } from '@/lib/astrophotography-data'
 import ScrollReveal from '@/components/astroventure/scroll-reveal'
 import { cn } from '@/lib/utils'
+import { trackConversion } from '@/lib/analytics'
 
 const schema = z.object({
   fullName: z.string().trim().min(2, 'Please enter your full name'),
@@ -127,6 +128,7 @@ export default function AstroBooking() {
       opened = false
     }
     setWaOpened(opened)
+    trackConversion('generate_lead', { form: 'ladakh_astrophotography_booking' })
 
     // The hand-off has happened, so say so now. Waiting on the backup email
     // left the customer watching a spinner for six seconds after WhatsApp had

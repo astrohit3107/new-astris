@@ -20,6 +20,9 @@ export default function Testimonials() {
     return () => clearInterval(id)
   }, [paused, count])
 
+  // No verified reviews yet: show nothing rather than placeholders.
+  if (count === 0) return null
+
   return (
     <section
       className="relative overflow-hidden bg-[var(--av-deep)] py-24 sm:py-32"

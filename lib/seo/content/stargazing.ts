@@ -218,9 +218,11 @@ export const stargazingGuides: Guide[] = [
   {
     slug: 'stargazing/near-delhi',
     cluster: 'stargazing',
-    title: 'Stargazing Near Delhi: Best Places & How Dark They Are',
+    // 14 Dec 2026: 5,012 impressions in 3 months at position 6 but 1.2% CTR.
+    // The title now answers the question searchers have: how far to drive.
+    title: 'Stargazing Near Delhi: 2–3 Hours to a Truly Dark Sky',
     description:
-      'The best places for stargazing near Delhi NCR: how far to drive to escape the light dome, how dark each sky really is, and the best months and nights to go.',
+      'Delhi’s light dome reaches far. Drive 2–3 hours south-west past Alwar for a rural Bortle 4 sky. Where to go, how dark each place is, and the best months.',
     h1: 'Stargazing near Delhi',
     eyebrow: 'Near Delhi',
     lede:
@@ -345,9 +347,11 @@ export const stargazingGuides: Guide[] = [
   {
     slug: 'stargazing/delhi',
     cluster: 'stargazing',
-    title: 'Stargazing in Delhi: What You Can See From the City',
+    // 14 Dec 2026: "are stars visible in delhi" was landing on the near-Delhi
+    // page. This page is the real answer, so the title now asks it.
+    title: 'Can You See Stars in Delhi? What the City Sky Shows',
     description:
-      'Stargazing in Delhi from a rooftop or balcony: the Moon, planets, bright double stars and clusters you can see, and when the city sky is clearest.',
+      'Yes, on clear nights: the Moon, Saturn’s rings, Jupiter’s moons and bright clusters, from a balcony. What a Bortle 8–9 sky allows, and when it is clearest.',
     h1: 'Stargazing in Delhi',
     eyebrow: 'In the city',
     lede:

@@ -14,6 +14,7 @@ import {
 import { GEAR_OPTIONS, asksForGear } from '@/lib/reservations'
 import { getBookable, SAMBHAR_SLUG } from '@/lib/bookables'
 import { whatsappHref, CONTACT } from '@/lib/site-config'
+import { trackConversion } from '@/lib/analytics'
 
 /**
  * Reserve and pay.
@@ -203,6 +204,7 @@ export default function ReservationForm({
       const cj = await cres.json()
       if (!cres.ok || !cj.ok) throw new Error(cj.error || 'We could not verify the payment.')
       setReceipt({ paymentId: cj.paymentId, amountLabel: cj.amountLabel, emailed: !!cj.emailed })
+      trackConversion('booking_paid', { experience: experienceSlug })
       setStatus('done')
     } catch (err) {
       setStatus('error')
