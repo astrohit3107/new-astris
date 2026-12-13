@@ -203,6 +203,12 @@ export interface Destination {
    * destinations (the Rajasthan weekend escapes) never show a "Valley" card.
    */
   heroStats?: { label: string; value: string }[]
+  /**
+   * Quote-only trips (Himalayan expeditions since 14 Dec 2026): no published
+   * price, no fixed departures and no seat counts. The page asks for a quote,
+   * and a group needs at least `minGroup` people.
+   */
+  quoteOnly?: { minGroup: number }
 }
 
 /* ---------------------------------------------------------------------------
@@ -238,6 +244,7 @@ export const defaultExclusions: string[] = [
 export const destinations: Destination[] = [
   {
     slug: 'solang-valley',
+    quoteOnly: { minGroup: 5 },
     name: 'Groshnam Deshang',
     valley: 'Soldung Valley',
     locationLabel: 'Groshnam Deshang, Soldung Valley',
@@ -367,6 +374,7 @@ export const destinations: Destination[] = [
   },
   {
     slug: 'kasol',
+    quoteOnly: { minGroup: 5 },
     name: 'Kasol',
     valley: 'Parvati Valley',
     locationLabel: 'Parvati Valley',
@@ -808,17 +816,6 @@ export const events: SlotEvent[] = [
     status: 'open',
   },
   {
-    id: 'sv-2026-07-04',
-    batchName: 'Soldung Summer Skies',
-    destinationSlug: 'solang-valley',
-    date: '2026-07-04',
-    dateLabel: '4 – 6 Jul 2026',
-    nights: 2,
-    seatsTotal: 20,
-    seatsAvailable: 6,
-    status: 'filling',
-  },
-  {
     id: 'ck-2026-07-18',
     batchName: 'Chitkul Dark-Sky Expedition',
     destinationSlug: 'chitkul',
@@ -827,17 +824,6 @@ export const events: SlotEvent[] = [
     nights: 2,
     seatsTotal: 16,
     seatsAvailable: 11,
-    status: 'open',
-  },
-  {
-    id: 'ks-2026-08-01',
-    batchName: 'Kasol Riverside Nights',
-    destinationSlug: 'kasol',
-    date: '2026-08-01',
-    dateLabel: '1 – 3 Aug 2026',
-    nights: 2,
-    seatsTotal: 24,
-    seatsAvailable: 18,
     status: 'open',
   },
   {
@@ -851,28 +837,9 @@ export const events: SlotEvent[] = [
     seatsAvailable: 0,
     status: 'soldout',
   },
-  {
-    id: 'sv-2026-09-12',
-    batchName: 'Soldung Autumn Clarity',
-    destinationSlug: 'solang-valley',
-    date: '2026-09-12',
-    dateLabel: '12 – 14 Sep 2026',
-    nights: 2,
-    seatsTotal: 20,
-    seatsAvailable: 20,
-    status: 'open',
-  },
-  {
-    id: 'ks-2026-10-03',
-    batchName: 'Kasol New-Moon Weekend',
-    destinationSlug: 'kasol',
-    date: '2026-10-03',
-    dateLabel: '3 – 5 Oct 2026',
-    nights: 2,
-    seatsTotal: 24,
-    seatsAvailable: 9,
-    status: 'filling',
-  },
+
+  // Groshnam Deshang (Solang) and Kasol run on request for groups of 5 or
+  // more (quoteOnly), so they have no fixed departures here.
 
   // --- Rajasthan weekend escapes — every weekend of the season ------------
   ...weekendSlots({ slug: 'sambhar-lake', idPrefix: 'sl', batchName: 'Sambhar Lake Weekend' }),

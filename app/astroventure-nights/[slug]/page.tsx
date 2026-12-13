@@ -190,7 +190,7 @@ export default async function DestinationPage({ params }: { params: Promise<Para
       <PhotoGallery />
       {/* Weekend escapes (with published pricing) get a compact calendar/date
           selector; expeditions keep the batch list. */}
-      {destination.weekendStay ? null : destination.pricing ? (
+      {destination.weekendStay || destination.quoteOnly ? null : destination.pricing ? (
         <EventCalendar slug={destination.slug} />
       ) : (
         <BookSlots slug={destination.slug} />
@@ -201,11 +201,12 @@ export default async function DestinationPage({ params }: { params: Promise<Para
           defaultDestination={destination.slug}
           experienceName={destination.pricing ? `Astroventure ${destination.name}` : undefined}
           departureCities={destination.pricing?.map((p) => p.fromCity)}
+          quote={destination.quoteOnly}
         />
       )}
       <Faq items={destination.faqs} />
       <RelatedDestinations currentSlug={destination.slug} />
-      <FinalCta />
+      <FinalCta label={destination.quoteOnly ? 'Request a quote' : undefined} />
     </>
   )
 }

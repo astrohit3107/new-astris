@@ -4,10 +4,11 @@
  * ============================================================================
  *  One call records a conversion in both places we measure:
  *    - Vercel Web Analytics (always on, cookieless)
- *    - Google Analytics 4, only when NEXT_PUBLIC_GA_ID is set in Vercel
+ *    - Google Analytics, through the Google tag below, on production only
  *
- *  The event names are fixed below so GA4 reports stay stable. In GA4, mark
- *  `booking_paid` and `generate_lead` as key events (Admin → Events).
+ *  The event names are fixed below so Google Analytics reports stay stable.
+ *  Once they appear there, mark `booking_paid` and `generate_lead` as key
+ *  events (Admin → Events).
  *
  *  Never pass personal data (names, phone numbers, emails) as a parameter.
  * ========================================================================== */
@@ -32,7 +33,12 @@ declare global {
   }
 }
 
-export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? ''
+/**
+ * The Google tag for astriseducation.in, as Google issued it on 14 Dec 2026.
+ * It is public (it appears in every page's source), so it lives here rather
+ * than in a Vercel variable. NEXT_PUBLIC_GA_ID overrides it if ever set.
+ */
+export const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GA_ID || 'GTM-KKM296MD'
 
 export function trackConversion(name: ConversionEvent, params: Params = {}): void {
   try {

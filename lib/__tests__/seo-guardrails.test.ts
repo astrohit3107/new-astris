@@ -4,7 +4,7 @@ import nextConfig from '@/next.config.mjs'
 import { experienceEntries, guideEntries, istDate, pageEntries, sitemapIndexXml, SITEMAP_SEGMENTS } from '@/lib/seo/sitemap'
 import { guides, getGuide } from '@/lib/seo/registry'
 import { NAKSHATRAALAY } from '@/lib/nakshatraalay-data'
-import { testimonials } from '@/lib/astroventure-data'
+import { destinations, events, testimonials } from '@/lib/astroventure-data'
 import { contactEventFor } from '@/lib/analytics'
 import { EXPLORE_LINKS } from '@/components/explore-links'
 
@@ -71,6 +71,16 @@ describe('facts that must match the business', () => {
     const text = JSON.stringify(guides)
     expect(text).not.toMatch(/runs Nakshatraalay/i)
     expect(text).not.toMatch(/Nakshatraalay[^.]{0,80}\bin Gurgaon\b/)
+  })
+
+  it('shows no price, dates or seat counts for quote-only trips', () => {
+    const quoteOnly = destinations.filter((d) => d.quoteOnly)
+    expect(quoteOnly.map((d) => d.slug).sort()).toEqual(['kasol', 'solang-valley'])
+    for (const d of quoteOnly) {
+      expect(d.pricing, d.slug).toBeUndefined()
+      expect(events.some((e) => e.destinationSlug === d.slug), d.slug).toBe(false)
+      expect(d.quoteOnly!.minGroup).toBe(5)
+    }
   })
 
   it('only publishes reviews the guest agreed to', () => {
