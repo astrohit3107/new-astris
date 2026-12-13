@@ -23,7 +23,7 @@ import { trackConversion } from '@/lib/analytics'
 const PHONE_DISPLAY = '+91 75818 21834'
 const PHONE_TEL = '+917581821834'
 
-const schema = z.object({
+const makeSchema = (minGroup: number) => z.object({
   fullName: z.string().trim().min(2, 'Please enter your full name'),
   phone: z
     .string()
@@ -33,16 +33,19 @@ const schema = z.object({
   email: z.string().trim().email('Enter a valid email address'),
   age: z.coerce.number().int('Enter a valid age').min(5, 'Minimum age is 5').max(120, 'Enter a valid age'),
   city: z.string().trim().min(2, 'Enter your city'),
-  participants: z.coerce.number().int().min(1, 'At least 1').max(20, 'Max 20 — contact us for groups'),
+  participants:
+    minGroup > 1
+      ? z.coerce.number().int().min(minGroup, `Groups start at ${minGroup} people`).max(60, 'For more than 60, call us')
+      : z.coerce.number().int().min(1, 'At least 1').max(20, 'Max 20 — contact us for groups'),
   destination: z.string().min(1, 'Select a destination'),
   departureCity: z.string().optional().or(z.literal('')),
-  preferredDate: z.string().min(1, 'Select a preferred date'),
+  preferredDate: z.string().trim().min(1, minGroup > 1 ? 'Tell us roughly when, or write flexible' : 'Select a preferred date'),
   notes: z.string().max(1000).optional().or(z.literal('')),
   consent: z.literal(true, { errorMap: () => ({ message: 'Please accept to continue' }) }),
   company: z.string().max(0).optional().or(z.literal('')), // honeypot
 })
 
-type FormValues = z.infer<typeof schema>
+type FormValues = z.infer<ReturnType<typeof makeSchema>>
 
 const inputCls =
   'w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/35 outline-none transition-all duration-200 focus:border-[var(--av-gold)]/70 focus:bg-white/[0.07] focus:ring-2 focus:ring-[var(--av-gold)]/20'
@@ -56,13 +59,17 @@ interface Props {
   experienceName?: string
   /** When provided, shows a departure-city selector and emails the choice. */
   departureCities?: string[]
+  /** Quote-only trips: asks for a quote for a group of at least `minGroup`. */
+  quote?: { minGroup: number }
 }
 
 export default function RegistrationForm({
   defaultDestination,
   experienceName,
   departureCities,
+  quote,
 }: Props) {
+  const minGroup = quote?.minGroup ?? 1
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
   // Captured at mount — the API rejects forms filled in suspiciously fast.
@@ -80,9 +87,9 @@ export default function RegistrationForm({
     reset,
     formState: { errors },
   } = useForm<FormValues>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(makeSchema(minGroup)),
     defaultValues: {
-      participants: 1,
+      participants: minGroup,
       destination: defaultDestination ?? '',
       departureCity: departureCities?.[0] ?? '',
       preferredDate: '',
@@ -103,7 +110,7 @@ export default function RegistrationForm({
     const destLabel =
       getDestination(data.destination)?.name ??
       (data.destination === 'any' ? 'Any / Not sure yet' : data.destination)
-    const experience = experienceName ?? destLabel
+    const experience = (experienceName ?? destLabel) + (quote ? ' (quote request)' : '')
 
     const GENERIC_ERROR =
       'We couldn’t submit your request right now. Please try again or contact us directly.'
@@ -117,7 +124,7 @@ export default function RegistrationForm({
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `New Astroventure Booking — ${experience} — ${data.preferredDate}`,
+          _subject: `${quote ? 'Astroventure quote request' : 'New Astroventure Booking'} — ${experience} — ${data.preferredDate}`,
           _template: 'table',
           _captcha: 'false',
           _cc: 'eeshumtravels@gmail.com',
@@ -127,7 +134,7 @@ export default function RegistrationForm({
           // so they have written confirmation alongside the on-screen message.
           _autoresponse:
             `Hi ${data.fullName},\n\n` +
-            `Thank you for your reservation request for ${experience}.\n\n` +
+            `Thank you for your ${quote ? 'quote' : 'reservation'} request for ${experience}.\n\n` +
             `We've received your details and our team will contact you within the next 24 hours ` +
             `to confirm availability and walk you through the next steps.\n\n` +
             `Your request\n` +
@@ -187,7 +194,7 @@ export default function RegistrationForm({
         }),
       }).catch(() => {})
 
-      trackConversion('generate_lead', { form: 'astroventure_registration' })
+      trackConversion('generate_lead', { form: quote ? 'astroventure_quote' : 'astroventure_registration' })
       setStatus('success')
       reset()
     } catch (e) {
@@ -214,11 +221,19 @@ export default function RegistrationForm({
       <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-[var(--av-deep)] via-transparent to-[var(--av-deep)]" />
       <div className="pointer-events-none absolute right-0 top-1/4 h-80 w-80 rounded-full bg-[var(--av-nebula)] opacity-10 blur-[130px]" />
       <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Reserve your spot"
-          title="Begin Your Astroventure"
-          subtitle="Tell us a little about you and we’ll confirm availability and the next steps within 24 hours."
-        />
+        {quote ? (
+          <SectionHeading
+            eyebrow="Request a quote"
+            title="Plan your group's trip"
+            subtitle={`This trip runs on request for groups of ${quote.minGroup} or more. Tell us your group size and dates, and we'll send a quote within 24 hours.`}
+          />
+        ) : (
+          <SectionHeading
+            eyebrow="Reserve your spot"
+            title="Begin Your Astroventure"
+            subtitle="Tell us a little about you and we’ll confirm availability and the next steps within 24 hours."
+          />
+        )}
 
         <p className="mt-4 text-center text-sm text-white/60">
           Prefer to talk? Call or WhatsApp{' '}
@@ -241,8 +256,9 @@ export default function RegistrationForm({
                   Your request has been submitted
                 </h3>
                 <p className="mt-2 max-w-md text-sm font-light text-white/65">
-                  Thank you — your details have reached the Astris team. We’ll contact you within
-                  the next 24 hours to confirm availability and the next steps for your booking.
+                  {quote
+                    ? 'Thank you. Your details have reached the Astris team, and we’ll send your quote within the next 24 hours.'
+                    : 'Thank you — your details have reached the Astris team. We’ll contact you within the next 24 hours to confirm availability and the next steps for your booking.'}
                 </p>
                 <p className="mt-3 text-sm text-white/70">
                   Need anything sooner? Call or WhatsApp{' '}
@@ -291,8 +307,8 @@ export default function RegistrationForm({
                       {errors.age && <p className={errCls}><AlertCircle size={12} />{errors.age.message}</p>}
                     </div>
                     <div>
-                      <label className={labelCls} htmlFor="participants">Participants</label>
-                      <input id="participants" type="number" inputMode="numeric" min={1} className={inputCls} placeholder="1" {...register('participants')} />
+                      <label className={labelCls} htmlFor="participants">{quote ? 'Group size' : 'Participants'}</label>
+                      <input id="participants" type="number" inputMode="numeric" min={minGroup} className={inputCls} placeholder={String(minGroup)} {...register('participants')} />
                       {errors.participants && <p className={errCls}><AlertCircle size={12} />{errors.participants.message}</p>}
                     </div>
                   </div>
@@ -330,18 +346,27 @@ export default function RegistrationForm({
                 </div>
 
                 <div>
-                  <label className={labelCls} htmlFor="preferredDate">Preferred Date</label>
-                  <select id="preferredDate" className={cn(inputCls, 'appearance-none')} {...register('preferredDate')}>
-                    <option value="" className="bg-[var(--av-deep)]">Select a batch / date</option>
-                    {dateOptions
-                      .filter((e) => e.status !== 'soldout')
-                      .map((e) => (
-                        <option key={e.id} value={e.dateLabel} className="bg-[var(--av-deep)]">
-                          {e.dateLabel} — {e.batchName}
-                        </option>
-                      ))}
-                    <option value="flexible" className="bg-[var(--av-deep)]">I’m flexible</option>
-                  </select>
+                  <label className={labelCls} htmlFor="preferredDate">{quote ? 'Preferred dates' : 'Preferred Date'}</label>
+                  {quote ? (
+                    <input
+                      id="preferredDate"
+                      className={inputCls}
+                      placeholder="e.g. a weekend in April 2027, or flexible"
+                      {...register('preferredDate')}
+                    />
+                  ) : (
+                    <select id="preferredDate" className={cn(inputCls, 'appearance-none')} {...register('preferredDate')}>
+                      <option value="" className="bg-[var(--av-deep)]">Select a batch / date</option>
+                      {dateOptions
+                        .filter((e) => e.status !== 'soldout')
+                        .map((e) => (
+                          <option key={e.id} value={e.dateLabel} className="bg-[var(--av-deep)]">
+                            {e.dateLabel} — {e.batchName}
+                          </option>
+                        ))}
+                      <option value="flexible" className="bg-[var(--av-deep)]">I’m flexible</option>
+                    </select>
+                  )}
                   {errors.preferredDate && <p className={errCls}><AlertCircle size={12} />{errors.preferredDate.message}</p>}
                 </div>
 
@@ -386,7 +411,7 @@ export default function RegistrationForm({
                   ) : (
                     <>
                       <Send size={16} />
-                      Reserve Your Spot
+                      {quote ? 'Request a quote' : 'Reserve Your Spot'}
                     </>
                   )}
                 </button>

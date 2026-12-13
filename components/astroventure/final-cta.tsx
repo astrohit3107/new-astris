@@ -5,7 +5,7 @@ import { IMAGES } from '@/lib/astroventure-data'
 import Starfield from './starfield'
 import ScrollReveal from './scroll-reveal'
 
-export default function FinalCta() {
+export default function FinalCta({ label = 'Reserve Your Spot' }: { label?: string } = {}) {
   return (
     <section className="relative flex min-h-[80vh] items-center justify-center overflow-hidden bg-[var(--av-deep)]">
       <div className="absolute inset-0">
@@ -37,7 +37,7 @@ export default function FinalCta() {
           href="#register"
           className="group mt-9 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-black shadow-[0_14px_50px_-12px_rgba(255,255,255,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--av-gold)] hover:shadow-[0_18px_56px_-12px_var(--av-gold)]"
         >
-          Reserve Your Spot
+          {label}
           <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
         </a>
       </ScrollReveal>

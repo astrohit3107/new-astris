@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Inter, Fraunces, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import GoogleAnalytics from '@/components/google-analytics'
+import { GOOGLE_TAG_ID } from '@/lib/analytics'
 import { ThemeProvider } from '@/components/theme-provider'
 import { SITE, SITE_URL, absoluteUrl, LEGAL_ENTITY, REGISTERED_OFFICE } from '@/lib/site-config'
 import './globals.css'
@@ -175,7 +176,8 @@ export default function RootLayout({
           {children}
         </ThemeProvider>
         <Analytics />
-        <GoogleAnalytics />
+        {/* Production only: previews and local builds send nothing to Google. */}
+        <GoogleAnalytics tagId={process.env.VERCEL_ENV === 'production' ? GOOGLE_TAG_ID : undefined} />
       </body>
     </html>
   )
