@@ -1,5 +1,6 @@
 import { Card } from '@/components/ui/card'
 import { Lightbulb, Users, Zap, Award } from 'lucide-react'
+import { ISRO_SPACE_TUTOR } from '@/lib/team'
 
 export default function WhyAstris() {
   const reasons = [
@@ -97,18 +98,25 @@ export default function WhyAstris() {
           style={{ animationDelay: '0.35s' }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-foreground/60">
-            Recognised Affiliation
+            ISRO registration
           </p>
           <img
             src="/partners/isro-logo.webp"
             alt="ISRO, the Indian Space Research Organisation"
             className="h-20 w-auto object-contain"
           />
-          <p className="text-base md:text-lg font-bold text-foreground">Official ISRO Space Tutor</p>
+          <p className="text-base md:text-lg font-bold text-foreground">{ISRO_SPACE_TUTOR.title}</p>
           <p className="max-w-xl text-sm font-light text-foreground/70">
-            Astris Space is an affiliated ISRO Space Tutor, teaching astronomy to schools,
-            resorts and travellers across India.
+            {ISRO_SPACE_TUTOR.summary}
           </p>
+          <a
+            href={ISRO_SPACE_TUTOR.letter}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-semibold text-foreground underline underline-offset-4 hover:text-accent"
+          >
+            Read ISRO&rsquo;s letter (PDF)
+          </a>
         </div>
 
         {/* Key values */}

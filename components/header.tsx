@@ -25,7 +25,7 @@ export default function Header() {
     { label: 'AstroEd', href: '/astroed' },
     { label: 'AstroTrain', href: '/astrotrain' },
     { label: 'Telescopes', href: '/#telescopes' },
-    { label: 'About', href: '/#about' },
+    { label: 'About', href: '/about' },
   ]
   const isActive = (href: string) => href.startsWith('/') && !href.includes('#') && pathname === href
   // AstroEd's programmes. The nav has no room for another top-level item at

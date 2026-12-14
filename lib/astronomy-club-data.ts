@@ -11,6 +11,7 @@
  * ========================================================================== */
 
 import { CONTACT } from '@/lib/site-config'
+import { FOUNDERS, teamPath } from '@/lib/team'
 
 export const CLUB_PATH = '/astronomy-club'
 export const CLUB_PDF = '/downloads/astris-astronomy-club-proposal.pdf'
@@ -749,24 +750,19 @@ export const START = {
 export const WHY = {
   headline: 'Why Astris',
   stats: [
-    { value: 'ISRO-registered', label: 'Space Tutor' },
+    { value: 'ISRO', label: 'Registered Space Tutor, 2026 to 2029' },
     { value: '50,000+', label: 'students taught astronomy' },
     { value: '500+', label: 'astronomy camps conducted' },
     { value: 'Nakshatra Scopes', label: 'our own telescopes' },
   ],
-  // TODO(Rohit): founder photos to come; the cards are text-only until then.
-  founders: [
-    {
-      name: 'Rohit Agrawal',
-      role: 'Founder',
-      bio: 'Founded Astris Space to make astronomy something students do, not just read about. He has taught astronomy to more than 50,000 students and has led astronomy tours and camps for years, from dark-sky nights near Delhi to astrophotography expeditions in Ladakh.',
-    },
-    {
-      name: 'Harshavardhan Patil',
-      role: 'Co-founder (IIT Roorkee alumnus)',
-      bio: 'Leads marketing and growth at Astris Space, and brought IIT Roorkee into the programme’s development, including its quality checks.',
-    },
-  ],
+  // From lib/team.ts, so names, roles and photos match the profile pages.
+  founders: FOUNDERS.map((f) => ({
+    name: f.name,
+    role: f.role,
+    bio: f.short,
+    photo: f.photo,
+    href: teamPath(f.slug),
+  })),
   badge: 'Quality-checked with IIT Roorkee.',
   badgeBody:
     'IIT Roorkee was involved in creating the programme and carried out quality checks on its curriculum and activities.',

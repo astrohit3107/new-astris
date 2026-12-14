@@ -17,6 +17,18 @@ export interface PartnerLogo {
   className?: string
 }
 
+/**
+ * Schools whose students have taken part in Astris sessions. Named at group
+ * level on purpose: we do not name individual branches.
+ */
+export const SCHOOLS: PartnerLogo[] = [
+  { name: 'Delhi Public School', src: '/partners/schools/delhi-public-school.png' },
+  { name: 'GD Goenka', src: '/partners/schools/gd-goenka.png' },
+  { name: 'Pathways School and Pathways World School', src: '/partners/schools/pathways-schools.png' },
+  { name: 'Amity International School', src: '/partners/schools/amity-international-school.png' },
+  { name: 'Ryan International School', src: '/partners/schools/ryan-international.png' },
+]
+
 export const partnerLogos: PartnerLogo[] = [
   { name: 'Taj Hotels', src: '/partners/taj.jpg' },
   { name: 'Bennett University', src: '/partners/bennett-university.jpeg' },
@@ -24,6 +36,7 @@ export const partnerLogos: PartnerLogo[] = [
   { name: 'Indiahikes', src: '/partners/indiahikes.jpg' },
   { name: 'The Hosteller', src: '/partners/the-hosteller.png' },
   { name: 'Madhya Pradesh Tourism (MPSTDC)', src: '/partners/mp-tourism.jpg' },
+  ...SCHOOLS,
 ]
 
 function LogoItem({ logo, ariaHidden }: { logo: PartnerLogo; ariaHidden?: boolean }) {
@@ -67,8 +80,8 @@ export default function PartnersMarquee() {
             Organisations we&rsquo;ve conducted sessions for
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-foreground/60">
-            From luxury hotels, universities and tourism boards to India&rsquo;s best-known travel
-            and hostel networks, we bring telescopes, astronomers and the night sky to their people.
+            Schools, hotels, universities, a state tourism board and India&rsquo;s best-known travel
+            and hostel networks have brought us in to run telescope sessions for their students and guests.
           </p>
         </div>
       </div>

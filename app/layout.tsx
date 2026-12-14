@@ -6,6 +6,7 @@ import GoogleAnalytics from '@/components/google-analytics'
 import { GOOGLE_TAG_ID } from '@/lib/analytics'
 import { ThemeProvider } from '@/components/theme-provider'
 import { SITE, SITE_URL, absoluteUrl, LEGAL_ENTITY, REGISTERED_OFFICE } from '@/lib/site-config'
+import { FOUNDERS, ISRO_SPACE_TUTOR, personRef } from '@/lib/team'
 import './globals.css'
 
 /**
@@ -133,6 +134,16 @@ function SiteIdentitySchema() {
         // entity — without it they are unrelated results that happen to share
         // a name.
         sameAs: ['https://www.instagram.com/astris.space/'],
+        founder: FOUNDERS.map(personRef),
+        // Worded as ISRO's letter of 15 June 2026; the letter is on /about.
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          name: ISRO_SPACE_TUTOR.title,
+          credentialCategory: 'Registration',
+          recognizedBy: { '@type': 'GovernmentOrganization', name: 'Indian Space Research Organisation', alternateName: 'ISRO', url: 'https://www.isro.gov.in/' },
+          validFrom: '2026-06-15',
+          url: absoluteUrl(ISRO_SPACE_TUTOR.letter),
+        },
       },
     ],
   }

@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -149,5 +149,46 @@ describe('Sambhar Saturdays', () => {
     expect(ld.image[0]).toMatch(/^https:\/\//)
     // Per person: tent shared (Rs 4,000) to a room alone (Rs 8,400), as charged.
     expect(ld.offers).toMatchObject({ '@type': 'AggregateOffer', lowPrice: 4000, highPrice: 8400, priceCurrency: 'INR' })
+  })
+})
+
+/* ------------------------------------------------------------ people + ISRO */
+import { guideJsonLd } from '@/lib/seo/schema'
+import { FOUNDERS, ISRO_SPACE_TUTOR, authorFor } from '@/lib/team'
+
+describe('authors', () => {
+  it('every guide is signed by a founder with a profile page and photo', () => {
+    for (const g of guides) {
+      const a = authorFor(g.cluster)
+      expect(FOUNDERS).toContain(a)
+      const article = (guideJsonLd(g)['@graph'] as Record<string, any>[])[0]
+      expect(article.author['@type']).toBe('Person')
+      expect(article.author.name).toBe(a.name)
+    }
+    for (const f of FOUNDERS) expect(statSync(path.join('public', f.photo)).size).toBeGreaterThan(5_000)
+  })
+})
+
+describe('ISRO wording', () => {
+  // ISRO's letter says "Registered Space Tutor of ISRO". Nothing stronger.
+  const files: string[] = []
+  const walk = (d: string) => {
+    for (const n of readdirSync(d)) {
+      const p = path.join(d, n)
+      if (n === 'node_modules' || n === '__tests__' || n.startsWith('.')) continue
+      if (statSync(p).isDirectory()) walk(p)
+      else if (/\.(tsx?|mdx?)$/.test(n)) files.push(p)
+    }
+  }
+  ;['app', 'components', 'lib'].forEach(walk)
+
+  it('never calls Astris an official or affiliated ISRO tutor', () => {
+    for (const f of files) {
+      expect(readFileSync(f, 'utf8'), f).not.toMatch(/official ISRO|affiliated ISRO|ISRO[- ]affiliated|ISRO[- ]certified|ISRO[- ]approved/i)
+    }
+  })
+
+  it('links the letter that backs the claim', () => {
+    expect(statSync(path.join('public', ISRO_SPACE_TUTOR.letter)).size).toBeGreaterThan(10_000)
   })
 })
