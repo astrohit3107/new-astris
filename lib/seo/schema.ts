@@ -30,8 +30,12 @@ import { authorFor, personRef } from '@/lib/team'
 const ORG_ID = `${SITE_URL}/#organization`
 const WEBSITE_ID = `${SITE_URL}/#website`
 
-export function guideJsonLd(guide: Guide) {
+export function guideJsonLd(
+  guide: Guide,
+  opts: { lang?: string; trail?: { name: string; href: string }[] } = {},
+) {
   const url = absoluteUrl(`/${guide.slug}`)
+  const trail = opts.trail ?? breadcrumbsFor(guide)
 
   const graph: Record<string, unknown>[] = [
     {
@@ -43,7 +47,7 @@ export function guideJsonLd(guide: Guide) {
       description: guide.description,
       url,
       mainEntityOfPage: url,
-      inLanguage: 'en-IN',
+      inLanguage: opts.lang ?? 'en-IN',
       // Content-review date. Not a fabricated original publication date.
       dateModified: guide.updated,
       publisher: { '@id': ORG_ID },
@@ -51,12 +55,12 @@ export function guideJsonLd(guide: Guide) {
       // shown on the page and links to the author's profile.
       author: personRef(authorFor(guide.cluster)),
       // The guide's own preview card (app/og/guides), not the logo.
-      image: absoluteUrl(`/og/guides/${guide.slug}`),
+      image: absoluteUrl(`/og/guides/${guide.slug.replace(/^hi\//, '')}`),
     },
     {
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumbs`,
-      itemListElement: breadcrumbsFor(guide).map((crumb, i) => ({
+      itemListElement: trail.map((crumb, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: crumb.name,

@@ -308,3 +308,49 @@ describe('school club city pages', () => {
     expect(JSON.stringify(delhi)).not.toEqual(JSON.stringify(chennai).replaceAll('Chennai', 'Delhi'))
   })
 })
+
+describe('Hindi pages', async () => {
+  const { hindiGuides, hindiPathFor } = await import('@/lib/seo/hindi')
+  const { generateMetadata: englishMeta } = await import('@/app/[...guide]/page')
+  const { generateMetadata: hindiMeta } = await import('@/app/hi/[...guide]/page')
+
+  it('has the ten top pages, each with a live English twin', () => {
+    expect(hindiGuides).toHaveLength(10)
+    for (const g of hindiGuides) expect(getGuide(g.slug.replace(/^hi\//, '')), g.slug).toBeDefined()
+  })
+
+  it('keeps Hindi titles within 60 characters and descriptions within 160', () => {
+    for (const g of hindiGuides) {
+      expect([...g.title].length, g.slug).toBeLessThanOrEqual(60)
+      expect([...g.description].length, g.slug).toBeLessThanOrEqual(160)
+    }
+  })
+
+  it('links each pair both ways with hreflang', async () => {
+    for (const g of hindiGuides) {
+      const en = g.slug.replace(/^hi\//, '')
+      const hi = await hindiMeta({ params: Promise.resolve({ guide: g.slug.split('/').slice(1) }) })
+      const eng = await englishMeta({ params: Promise.resolve({ guide: en.split('/') }) })
+      expect(hi.alternates?.canonical, g.slug).toBe(`/${g.slug}`)
+      expect(hi.alternates?.languages?.['en-IN' as never], g.slug).toBe(`/${en}`)
+      expect(eng.alternates?.languages?.['hi-IN' as never], en).toBe(`/${g.slug}`)
+      expect(hindiPathFor(en)).toBe(`/${g.slug}`)
+    }
+  })
+
+  it('only links onward to pages that exist in Hindi', () => {
+    const slugs = new Set(hindiGuides.map((g) => g.slug))
+    for (const g of hindiGuides) for (const r of g.related ?? []) expect(slugs.has(r), `${g.slug} -> ${r}`).toBe(true)
+  })
+
+  it('is in the sitemap', () => {
+    const paths = new Set(guideEntries().map((e) => e.path))
+    for (const g of hindiGuides) expect(paths.has(`/${g.slug}`), g.slug).toBe(true)
+  })
+
+  it('carries the calculated Delhi darkness table with all twelve months', () => {
+    const delhi = hindiGuides.find((g) => g.slug === 'hi/astronomy-club-for-schools/delhi')!
+    const t = delhi.sections.find((s) => s.kind === 'table' && s.heading.startsWith('दिल्ली में अंधेरा'))
+    expect(t && t.kind === 'table' ? t.rows.length : 0).toBe(12)
+  })
+})

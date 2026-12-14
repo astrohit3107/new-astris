@@ -7,6 +7,7 @@ import { Reveal, Eyebrow, Rule, CtaPair } from '@/components/program/ui'
 import type { Guide, SeoSection } from '@/lib/seo/types'
 import { breadcrumbsFor, relatedGuides, clusterById } from '@/lib/seo/registry'
 import { authorFor, teamPath } from '@/lib/team'
+import { ROLE_HI, UI_EN, type GuideUi } from '@/lib/seo/guide-ui'
 
 /**
  * ============================================================================
@@ -167,8 +168,9 @@ function SectionRenderer({ section }: { section: SeoSection }) {
 
 /* ------------------------------------------------------------------ byline */
 
-function Byline({ guide }: { guide: Guide }) {
+function Byline({ guide, ui, languageLink }: { guide: Guide; ui: GuideUi; languageLink?: string }) {
   const author = authorFor(guide.cluster)
+  const role = ui.lang === 'hi' ? (ROLE_HI[author.role] ?? author.role) : author.role
   return (
     <div className="mt-8 flex items-center gap-3 text-sm">
       <img
@@ -179,15 +181,23 @@ function Byline({ guide }: { guide: Guide }) {
         className="h-10 w-10 shrink-0 rounded-full object-cover"
       />
       <p className="text-foreground/60">
-        By{' '}
+        {ui.by}{' '}
         <Link href={teamPath(author.slug)} rel="author" className="font-semibold text-foreground underline-offset-4 hover:underline">
           {author.name}
         </Link>
-        , {author.role} ·{' '}
+        , {role} ·{' '}
         <time dateTime={guide.updated}>
-          Updated{' '}
-          {new Date(guide.updated).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+          {ui.updated}{' '}
+          {new Date(guide.updated).toLocaleDateString(ui.locale, { day: 'numeric', month: 'long', year: 'numeric' })}
         </time>
+        {languageLink && (
+          <>
+            {' '}·{' '}
+            <Link href={languageLink} hrefLang={ui.lang === 'hi' ? 'en-IN' : 'hi-IN'} className="font-semibold text-foreground underline-offset-4 hover:underline">
+              {ui.otherLanguage}
+            </Link>
+          </>
+        )}
       </p>
     </div>
   )
@@ -195,8 +205,7 @@ function Byline({ guide }: { guide: Guide }) {
 
 /* ------------------------------------------------------------- breadcrumbs */
 
-function Breadcrumbs({ guide }: { guide: Guide }) {
-  const trail = breadcrumbsFor(guide)
+function Breadcrumbs({ trail }: { trail: { name: string; href: string }[] }) {
   return (
     <nav aria-label="Breadcrumb">
       <ol className="flex flex-wrap items-center gap-1.5 text-xs text-foreground/50">
@@ -224,12 +233,12 @@ function Breadcrumbs({ guide }: { guide: Guide }) {
 
 /* --------------------------------------------------------------------- FAQ */
 
-function Faqs({ guide }: { guide: Guide }) {
+function Faqs({ guide, ui }: { guide: Guide; ui: GuideUi }) {
   if (!guide.faqs?.length) return null
   return (
     <section className="mx-auto max-w-3xl">
       <h2 className="text-balance text-2xl font-semibold leading-tight tracking-[-0.01em] text-foreground sm:text-3xl">
-        Common questions
+        {ui.commonQuestions}
       </h2>
       {/* Rendered visibly, because the FAQPage schema on this page is only
           valid if the same questions and answers are on screen. */}
@@ -247,8 +256,7 @@ function Faqs({ guide }: { guide: Guide }) {
 
 /* ------------------------------------------------------ related + funnel */
 
-function RelatedResources({ guide }: { guide: Guide }) {
-  const related = relatedGuides(guide)
+function RelatedResources({ guide, ui, related }: { guide: Guide; ui: GuideUi; related: Guide[] }) {
   const experiences = guide.experiences ?? []
   if (!related.length && !experiences.length) return null
 
@@ -256,7 +264,7 @@ function RelatedResources({ guide }: { guide: Guide }) {
     <section className="mx-auto max-w-4xl">
       {experiences.length > 0 && (
         <div>
-          <Eyebrow>Relevant Astris experiences</Eyebrow>
+          <Eyebrow>{ui.relevantExperiences}</Eyebrow>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {experiences.map((e) => (
               <Link
@@ -284,7 +292,7 @@ function RelatedResources({ guide }: { guide: Guide }) {
 
       {related.length > 0 && (
         <div className={experiences.length ? 'mt-14' : ''}>
-          <Eyebrow>Related guides</Eyebrow>
+          <Eyebrow>{ui.relatedGuides}</Eyebrow>
           <ul className="mt-6 divide-y divide-border border-y border-border">
             {related.map((r) => (
               <li key={r.slug}>
@@ -319,18 +327,36 @@ function RelatedResources({ guide }: { guide: Guide }) {
 
 /* ---------------------------------------------------------------- the page */
 
-export default function GuidePage({ guide }: { guide: Guide }) {
+/**
+ * `ui`, `trail`, `related` and `languageLink` default to the English guide
+ * layer; the Hindi route (app/hi) passes its own.
+ */
+export default function GuidePage({
+  guide,
+  ui = UI_EN,
+  trail,
+  related,
+  languageLink,
+}: {
+  guide: Guide
+  ui?: GuideUi
+  trail?: { name: string; href: string }[]
+  related?: Guide[]
+  languageLink?: string
+}) {
   const cluster = clusterById.get(guide.cluster)
+  const crumbs = trail ?? breadcrumbsFor(guide)
+  const relatedList = related ?? relatedGuides(guide)
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background" lang={ui.lang === 'hi' ? 'hi' : undefined}>
       <Header />
 
       <main>
         {/* Hero */}
         <header className="border-b border-border">
           <div className="mx-auto max-w-4xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8">
-            <Breadcrumbs guide={guide} />
+            <Breadcrumbs trail={crumbs} />
             <div className="mt-8 max-w-3xl">
               <Eyebrow>{guide.eyebrow}</Eyebrow>
               <h1 className="font-display mt-5 text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.02em] text-foreground sm:text-5xl">
@@ -339,7 +365,7 @@ export default function GuidePage({ guide }: { guide: Guide }) {
               <p className="mt-6 text-pretty text-lg leading-[1.7] text-foreground/70 sm:text-xl">
                 {guide.lede}
               </p>
-              <Byline guide={guide} />
+              <Byline guide={guide} ui={ui} languageLink={languageLink} />
             </div>
           </div>
         </header>
@@ -355,7 +381,7 @@ export default function GuidePage({ guide }: { guide: Guide }) {
 
             {guide.faqs?.length ? (
               <Reveal delay={60}>
-                <Faqs guide={guide} />
+                <Faqs guide={guide} ui={ui} />
               </Reveal>
             ) : null}
           </div>
@@ -380,12 +406,12 @@ export default function GuidePage({ guide }: { guide: Guide }) {
 
         {/* Related resources + onward links */}
         <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <RelatedResources guide={guide} />
+          <RelatedResources guide={guide} ui={ui} related={relatedList} />
 
           <Rule className="mt-16" />
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-foreground/45">
             <span>
-              {cluster ? (
+              {cluster && ui.lang === 'en' ? (
                 <>
                   Part of the{' '}
                   <Link href={cluster.hub} className="text-foreground/70 underline-offset-4 hover:underline">
@@ -395,13 +421,13 @@ export default function GuidePage({ guide }: { guide: Guide }) {
                 </>
               ) : null}
               <Link href="/guides" className="text-foreground/70 underline-offset-4 hover:underline">
-                All Astris guides
+                {ui.allGuides}
               </Link>
             </span>
             <span>
-              Last reviewed{' '}
+              {ui.lastReviewed}{' '}
               <time dateTime={guide.updated}>
-                {new Date(guide.updated).toLocaleDateString('en-IN', {
+                {new Date(guide.updated).toLocaleDateString(ui.locale, {
                   day: 'numeric',
                   month: 'long',
                   year: 'numeric',
