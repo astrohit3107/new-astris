@@ -79,10 +79,11 @@ export function pageEntries(): SitemapEntry[] {
     { path: '/stargazing-calendar/methodology', priority: 0.4, changeFrequency: 'yearly', updated: '2026-09-22' },
     { path: '/groups', priority: 0.7, changeFrequency: 'monthly', updated: '2026-12-14' },
     // Holding page while the venue relocates; it is still the brand's page.
-    { path: '/nakshatraalay/gurgaon', priority: 0.7, changeFrequency: 'weekly', updated: '2026-11-17' },
+    { path: '/nakshatraalay/gurgaon', priority: 0.7, changeFrequency: 'weekly', updated: '2026-12-14' },
     { path: '/experiences', priority: 0.6, changeFrequency: 'monthly', updated: '2026-11-17' },
     { path: '/guides', priority: 0.8, changeFrequency: 'weekly', updated: '2026-12-14' },
     { path: '/about', priority: 0.6, changeFrequency: 'monthly', updated: '2026-12-14' },
+    { path: '/tools/tonight-sky-widget', priority: 0.6, changeFrequency: 'monthly', updated: '2026-12-14' },
     { path: '/team/rohit-agrawal', priority: 0.5, changeFrequency: 'monthly', updated: '2026-12-14' },
     { path: '/team/harshwardhan-patil', priority: 0.5, changeFrequency: 'monthly', updated: '2026-12-14' },
     // Site-wide booking terms. Cashfree requires these to be publicly

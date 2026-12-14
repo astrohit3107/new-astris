@@ -1111,7 +1111,7 @@ export const educationGuides: Guide[] = [
         label: 'Nakshatraalay',
         title: 'Nakshatraalay — telescope nights, coming soon at a new location',
         detail:
-          'Astris’s own astronomy destination, built around real telescopes and guided observation. It is moving to a new location; school evenings resume when it reopens.',
+          'Astris’s own astronomy venue, opening in Delhi NCR in February 2027 with night sky, astronomy and kids’ workshops. School visits can be arranged once it opens.',
         href: '/nakshatraalay/gurgaon',
       },
       {

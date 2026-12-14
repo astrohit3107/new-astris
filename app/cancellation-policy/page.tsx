@@ -77,7 +77,7 @@ export default function CancellationPolicyPage() {
 
       <Clause heading="Which bookings this covers">
         <p>
-          This policy applies to bookings made and paid for on this website — currently the Sambhar Lake Saturday nights, and Nakshatraalay’s experiences once it reopens at its new location. Expeditions and group programmes arranged directly with us are covered by the terms in their written confirmation, where those differ.
+          This policy applies to bookings made and paid for on this website — currently the Sambhar Lake Saturday nights, and Nakshatraalay’s workshops once it opens in Delhi NCR in February 2027. Expeditions and group programmes arranged directly with us are covered by the terms in their written confirmation, where those differ.
         </p>
       </Clause>
 

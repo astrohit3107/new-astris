@@ -87,10 +87,32 @@ export interface StayType {
   countLabel: string
 }
 
+/**
+ * The new site, as confirmed by Astris on 14 Dec 2026: Delhi NCR, opening in
+ * February 2027, running workshops for families and couples. The exact place
+ * and day are not public yet, so nothing here names an address or a date.
+ * Every "where is Nakshatraalay" sentence on the site is built from this.
+ */
+export const NAKSHATRAALAY_OPENING = {
+  month: 'February 2027',
+  area: 'Delhi NCR',
+  workshops: [
+    { name: 'Night sky workshops', detail: 'Evenings at the telescope: learning the sky, finding planets and star clusters, and seeing them for yourself.' },
+    { name: 'Astronomy workshops', detail: 'Hands-on sessions on a single subject, from using a telescope to photographing the night sky.' },
+    { name: 'Kids\u2019 workshops', detail: 'Shorter sessions built for children, with activities they do themselves and time at the eyepiece.' },
+  ],
+  audience: 'families and couples',
+  /** "Opening in Delhi NCR in February 2027" */
+  line: 'Opening in Delhi NCR in February 2027',
+  /** One sentence for anywhere the venue is mentioned in passing. */
+  sentence:
+    'Nakshatraalay, our own astronomy venue, opens at its new site in Delhi NCR in February 2027, with night sky, astronomy and kids\u2019 workshops for families and couples.',
+} as const
+
 export const NAKSHATRAALAY = {
   brand: 'Nakshatraalay',
   slug: 'gurgaon',
-  /** No city in the name while the new location is being found. */
+  /** No city in the name: the new Delhi NCR site is not public yet. */
   name: 'Nakshatraalay',
   shortName: 'Gurgaon',
   city: 'Gurgaon',
@@ -107,7 +129,7 @@ export const NAKSHATRAALAY = {
   longitude: 77.0121846,
 
   intro:
-    'Close enough for a Saturday. Far enough that the sky comes back. A place to spend a night with real telescopes, a dark horizon, and people who know what they are pointing at.',
+    'Workshops under the night sky, with real telescopes and people who know what they are pointing at, without a long drive out of Delhi NCR.',
 
   /**
    * First Light: 15 September 2026.

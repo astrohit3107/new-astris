@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 import { SITE_URL } from '@/lib/site-config'
-import { NAKSHATRAALAY } from '@/lib/nakshatraalay-data'
+import { NAKSHATRAALAY, NAKSHATRAALAY_OPENING } from '@/lib/nakshatraalay-data'
 import FirstLightCountdown from '@/components/nakshatraalay/first-light-countdown'
 import FirstLightSignup from '@/components/nakshatraalay/first-light-signup'
 import NakshatraalayNav from '@/components/nakshatraalay/nav'
@@ -20,9 +20,9 @@ import NakshatraalayNav from '@/components/nakshatraalay/nav'
  */
 
 const PATH = '/first-light'
-const TITLE = 'Nakshatraalay — Get Notified When We Reopen'
+const TITLE = 'Nakshatraalay: Hear When Bookings Open'
 const DESCRIPTION =
-  'Nakshatraalay is moving to a new location. Leave your details and we will tell you first when telescope nights, workshops and stays reopen.'
+  'Nakshatraalay opens in Delhi NCR in February 2027 with night sky, astronomy and kids\u2019 workshops. Leave your details and we will tell you first when bookings open.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -55,7 +55,7 @@ const CHAPTERS = [
   },
   {
     heading: 'The escape',
-    body: 'Close enough to leave after work on a Saturday. Far enough out that the horizon goes properly dark, and your eyes finally get the forty minutes they need to adapt.',
+    body: 'Close enough to reach after work, without a long drive. A place set up for the sky, with the telescopes ready and people who know where to point them.',
   },
   {
     heading: 'The universe',
@@ -95,11 +95,12 @@ export default function FirstLightPage() {
             First Light
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-balance text-lg text-white/70 sm:text-xl">
-            The universe has a new home in {NAKSHATRAALAY.region}.
+            The universe has a new home in {NAKSHATRAALAY_OPENING.area}: night sky, astronomy and kids&rsquo;
+            workshops for {NAKSHATRAALAY_OPENING.audience}.
           </p>
 
           <div className="mt-14">
-            <FirstLightCountdown opensAt={NAKSHATRAALAY.opensAt} />
+            <FirstLightCountdown opensAt={NAKSHATRAALAY.opensAt} month={NAKSHATRAALAY_OPENING.month} />
           </div>
 
           <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">

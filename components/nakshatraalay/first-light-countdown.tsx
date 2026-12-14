@@ -11,7 +11,7 @@ import { useEffect, useState } from 'react'
  * date to a waitlist is not a design detail — it is a promise the property
  * would then have to break.
  */
-export default function FirstLightCountdown({ opensAt }: { opensAt: string | null }) {
+export default function FirstLightCountdown({ opensAt, month }: { opensAt: string | null; month?: string }) {
   const target = opensAt ? new Date(opensAt).getTime() : null
   const valid = target !== null && !Number.isNaN(target)
   const [remaining, setRemaining] = useState<number | null>(null)
@@ -30,8 +30,8 @@ export default function FirstLightCountdown({ opensAt }: { opensAt: string | nul
         <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-white/45">
           First Light
         </p>
-        <p className="mt-3 text-2xl font-light text-white sm:text-3xl">Date to be announced</p>
-        <p className="mt-2 text-sm text-white/50">The list hears first.</p>
+        <p className="mt-3 text-2xl font-light text-white sm:text-3xl">{month ? `Opening ${month}` : 'Date to be announced'}</p>
+        <p className="mt-2 text-sm text-white/50">{month ? 'The list hears the exact date first.' : 'The list hears first.'}</p>
       </div>
     )
   }

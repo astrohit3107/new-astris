@@ -43,7 +43,7 @@ export default function NakshatraalayFeatured() {
         <div className="max-w-xl">
           <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-[var(--av-gold)]">
             <span className="h-px w-6 bg-[var(--av-gold)]/60" />
-            Coming soon · New location
+            Opening February 2027 · Delhi NCR
           </span>
 
           <h2 className="font-display mt-5 text-balance text-4xl font-light leading-[1.05] text-white sm:text-5xl">
@@ -52,15 +52,15 @@ export default function NakshatraalayFeatured() {
           </h2>
 
           <p className="mt-5 text-pretty text-base leading-relaxed text-white/65">
-            Our home under the stars is moving to a new location. Telescope nights, astrophotography
-            workshops and a room to stay in afterwards are all ready, and reopen as soon as the new
-            site is. Until then, join us at Sambhar Lake every Saturday.
+            Our own astronomy venue opens in Delhi NCR in February 2027, with night sky workshops,
+            astronomy workshops and kids&rsquo; workshops for families and couples. Bookings open nearer
+            the date. Until then, join us at Sambhar Lake every Saturday.
           </p>
 
           <ul className="mt-7 flex flex-wrap gap-2">
             {[
-              { icon: Telescope, label: 'Guided telescope nights' },
-              { icon: Moon, label: 'Stay under the sky' },
+              { icon: Telescope, label: 'Night sky workshops' },
+              { icon: Moon, label: 'Kids\u2019 workshops' },
             ].map(({ icon: Icon, label }) => (
               <li
                 key={label}

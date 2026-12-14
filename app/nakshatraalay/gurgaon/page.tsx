@@ -6,6 +6,7 @@ import { SITE_URL, CONTACT, LEGAL_ENTITY, REGISTERED_OFFICE_LINE } from '@/lib/s
 import ExperienceCard from '@/components/nakshatraalay/experience-card'
 import {
   NAKSHATRAALAY,
+  NAKSHATRAALAY_OPENING,
   experiences,
   everydayExperiences,
   specialExperiences,
@@ -31,9 +32,9 @@ import NakshatraalayNav from '@/components/nakshatraalay/nav'
  */
 
 const PATH = '/nakshatraalay/gurgaon'
-const TITLE = 'Nakshatraalay — Coming Soon at a New Location'
+const TITLE = 'Nakshatraalay: Opening in Delhi NCR, February 2027'
 const DESCRIPTION =
-  'Nakshatraalay, the Astris Space home for the night sky, is moving to a new location. Telescope nights, astrophotography workshops and stays under the stars — coming soon.'
+  'Nakshatraalay, the Astris Space astronomy venue, opens in Delhi NCR in February 2027 with night sky workshops, astronomy workshops and kids\u2019 workshops for families and couples.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -72,7 +73,7 @@ export default function NakshatraalayGurgaonPage() {
         name: NAKSHATRAALAY.name,
         description: DESCRIPTION,
         url: `${SITE_URL}${PATH}`,
-        touristType: 'Astronomy enthusiasts, families, photographers',
+        touristType: 'Families, couples and children interested in astronomy',
         telephone: CONTACT.phone,
       },
       {
@@ -108,7 +109,7 @@ export default function NakshatraalayGurgaonPage() {
         </div>
         <div className="relative mx-auto w-full max-w-5xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.4em] text-white/45">
-            {NAKSHATRAALAY.brand} · Coming soon at a new location
+            {NAKSHATRAALAY.brand} · {NAKSHATRAALAY_OPENING.line}
           </p>
           <h1 className="font-display mt-5 text-balance text-5xl font-light leading-[1.03] tracking-tight sm:text-7xl">
             Leave the city.
@@ -117,13 +118,12 @@ export default function NakshatraalayGurgaonPage() {
           <p className="mt-7 max-w-xl text-pretty text-lg leading-relaxed text-white/65">
             {NAKSHATRAALAY.intro}
           </p>
-          {/* The venue is moving. Said plainly, above the fold, before anyone
-              reads about a night they cannot book yet. */}
+          {/* Where and when, said plainly above the fold, before anyone reads
+              about a workshop they cannot book yet. */}
           <p className="mt-6 inline-flex max-w-xl items-start gap-2 rounded-2xl border border-[var(--av-gold)]/30 bg-[var(--av-gold)]/[0.07] px-4 py-3 text-sm text-white/80">
             <span className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--av-gold)]" />
-            We are moving to a new location. The experiences and the sky calendar are ready —
-            bookings reopen as soon as the new site does. Until then, stargaze with us at Sambhar
-            Lake every Saturday.
+            Our new site opens in {NAKSHATRAALAY_OPENING.area} in {NAKSHATRAALAY_OPENING.month}. Bookings
+            open nearer the date. Until then, stargaze with us at Sambhar Lake every Saturday.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -147,7 +147,7 @@ export default function NakshatraalayGurgaonPage() {
                 href="/first-light"
                 className="rounded-full border border-white/25 px-7 py-3.5 text-center text-sm font-semibold transition hover:border-white/50"
               >
-                Get notified when we reopen
+                Tell me when it opens
               </Link>
             )}
           </div>
@@ -200,6 +200,38 @@ export default function NakshatraalayGurgaonPage() {
         </div>
       </section>
 
+      {/* Opening -------------------------------------------------------- */}
+      {!isOpen && (
+        <section id="opening" className="scroll-mt-16 border-t border-white/10 px-5 py-20 sm:px-6 sm:py-28">
+          <div className="mx-auto max-w-5xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[var(--av-gold)]">
+              {NAKSHATRAALAY_OPENING.month} · {NAKSHATRAALAY_OPENING.area}
+            </p>
+            <h2 className="font-display mt-4 text-3xl font-light sm:text-4xl">What opens in February</h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/55">
+              Workshops for {NAKSHATRAALAY_OPENING.audience}, run by the Astris educators who teach in
+              schools and at Sambhar Lake. We will share the exact location and dates when bookings open.
+            </p>
+            <div className="mt-10 grid gap-5 sm:grid-cols-3">
+              {NAKSHATRAALAY_OPENING.workshops.map((w) => (
+                <div key={w.name} className="rounded-2xl border border-white/12 bg-white/[0.03] p-6">
+                  <h3 className="font-display text-xl font-semibold">{w.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/60">{w.detail}</p>
+                </div>
+              ))}
+            </div>
+            <Link
+              href="/first-light"
+              className="mt-10 inline-block rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition hover:bg-[var(--av-gold)]"
+            >
+              Tell me when bookings open
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* Experiences, stays and prices: shown only once the venue is open. */}
+      {isOpen && (<>
       {/* Experiences ---------------------------------------------------- */}
       <section id="experiences" className="scroll-mt-16 border-t border-white/10 px-5 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-5xl">
@@ -294,6 +326,7 @@ export default function NakshatraalayGurgaonPage() {
           </div>
         </div>
       </section>
+      </>)}
 
       {/* Groups --------------------------------------------------------- */}
       <section className="border-t border-white/10 px-5 py-20 sm:px-6">
@@ -341,7 +374,7 @@ export default function NakshatraalayGurgaonPage() {
               href="/first-light"
               className="mt-8 inline-block rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition hover:bg-[var(--av-gold)]"
             >
-              Join the First Light list
+              Tell me when bookings open
             </Link>
           )}
         </div>

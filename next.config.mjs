@@ -6,6 +6,21 @@ const nextConfig = {
    * old links and search results keep working, and the accumulated ranking
    * signal transfers instead of being discarded.
    */
+  /**
+   * The tonight's-sky widget is meant to be framed on other sites, and is never
+   * a search result of its own (the credit link points at the calendar).
+   */
+  async headers() {
+    return [
+      {
+        source: '/embed/:path*',
+        headers: [
+          { key: 'Content-Security-Policy', value: 'frame-ancestors *' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
+      },
+    ]
+  },
   async redirects() {
     return [
       // Retired products go to the trip that is actually running. Spiti used to

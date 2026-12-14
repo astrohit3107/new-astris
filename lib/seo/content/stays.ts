@@ -21,16 +21,16 @@ const UPDATED = '2026-09-01'
 
 const NAKSHATRAALAY = {
   label: 'Nakshatraalay',
-  title: 'Nakshatraalay — coming soon at a new location',
+  title: 'Nakshatraalay: opening in Delhi NCR, February 2027',
   detail:
-    'Our astronomy destination is moving to a new location. The sky calendar and the experiences are ready — bookings reopen when the new site does.',
+    'Our own astronomy venue opens in Delhi NCR in February 2027, with night sky, astronomy and kids\u2019 workshops for families and couples.',
   href: '/nakshatraalay/gurgaon',
 }
 
 const FIRST_LIGHT = {
   label: 'First Light',
-  title: 'Hear first when Nakshatraalay reopens',
-  detail: 'Nakshatraalay is moving to a new location. Leave your details and we will tell you as soon as it reopens.',
+  title: 'Hear first when Nakshatraalay opens',
+  detail: 'Nakshatraalay opens in Delhi NCR in February 2027. Leave your details and we will tell you when bookings open.',
   href: '/first-light',
 }
 
@@ -60,9 +60,9 @@ const SAMBHAR = {
 
 const STAYS_CTA = {
   heading: 'A night where the sky is the reason you came',
-  body: 'Every Saturday at Sambhar Lake: dinner, four to five hours at the telescope under an honest rural Bortle 4 sky, a night’s stay and breakfast. Nakshatraalay, our own astronomy destination, is moving to a new location and reopens soon.',
+  body: 'Every Saturday at Sambhar Lake: dinner, four to five hours at the telescope under an honest rural Bortle 4 sky, a night’s stay and breakfast. Nakshatraalay, our own astronomy venue, opens in Delhi NCR in February 2027.',
   primary: { label: 'Book a Saturday at Sambhar', href: '/astroventure-nights/sambhar-lake' },
-  secondary: { label: 'Hear when Nakshatraalay reopens', href: '/first-light' },
+  secondary: { label: 'Hear when Nakshatraalay opens', href: '/first-light' },
 }
 
 export const staysGuides: Guide[] = [
@@ -254,7 +254,7 @@ export const staysGuides: Guide[] = [
         kind: 'callout',
         title: 'Nakshatraalay',
         body:
-          'Nakshatraalay is Astris’s own astronomy destination — real telescopes, a dark horizon, guided observation and stays alongside. It is moving to a new location and reopens as soon as the new site is ready. It does not pretend to be a Himalayan sky, and it is not intended to replace a dark-sky trip; until it reopens, the Sambhar Lake Saturday nights are the way to spend a night at the telescope with us.',
+          'Nakshatraalay is Astris’s own astronomy venue. It opens at its new site in Delhi NCR in February 2027, with night sky workshops, astronomy workshops and kids’ workshops for families and couples. It is a city-edge sky, not a Himalayan one, and it does not replace a dark-sky trip; until it opens, the Sambhar Lake Saturday nights are the way to spend a night at the telescope with us.',
       },
       {
         kind: 'steps',
