@@ -354,3 +354,28 @@ describe('Hindi pages', async () => {
     expect(t && t.kind === 'table' ? t.rows.length : 0).toBe(12)
   })
 })
+
+describe('club city pages', () => {
+  const cities = guides.filter((g) => /^astronomy-club-for-schools\/[a-z-]+$/.test(g.slug) && !/how-to-start|activities/.test(g.slug))
+  const eventsOf = (slug: string) => {
+    const s = getGuide(slug)!.sections.find((x) => x.kind === 'table' && x.heading.startsWith('Sky events'))
+    return s && s.kind === 'table' ? s : undefined
+  }
+
+  it('gives every city its own sky-events table', () => {
+    for (const g of cities) expect(eventsOf(g.slug), g.slug).toBeDefined()
+    expect(eventsOf('astronomy-club-for-schools/chennai')!.rows).not.toEqual(eventsOf('astronomy-club-for-schools/kolkata')!.rows)
+  })
+
+  it('never lists anything under 10 degrees up', () => {
+    for (const g of cities)
+      for (const r of eventsOf(g.slug)!.rows) {
+        const deg = r[2].match(/(\d+)°/)
+        if (deg) expect(Number(deg[1]), `${g.slug}: ${r[2]}`).toBeGreaterThanOrEqual(10)
+      }
+  })
+
+  it('no longer repeats the four model points on every city page', () => {
+    for (const g of cities) expect(g.sections.some((s) => s.kind === 'points' && s.heading === 'How it works'), g.slug).toBe(false)
+  })
+})

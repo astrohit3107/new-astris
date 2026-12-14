@@ -280,30 +280,44 @@ function conjunctionInDarkness(e: SkyEvent, location: SkyLocation): Pick<CityVis
 
 /** Visibility of one event from every location, grouped as LOCATIONS lists them. */
 export function visibilityByCity(page: SkyEventPage): CityVisibility[] {
-  return LOCATIONS.map((location) => {
-    const event = sameEventAt(page, location)
-    if (!event) {
-      return {
-        location,
-        state: 'not-visible' as const,
-        detail:
-          page.type === 'ECLIPSE' && page.slug.startsWith('solar')
-            ? `The Moon does not cover any part of the Sun as seen from ${location.name}.`
-            : `Not above the horizon from ${location.name} at the time that matters.`,
-      }
-    }
-    if (event.type === 'CONJUNCTION') {
-      const dark = conjunctionInDarkness(event, location)
-      if (dark) return { location, event, ...dark }
-    }
-    const s = event.visibility.state
+  return LOCATIONS.map((location) => visibilityAt(page, location))
+}
+
+const atCache = new Map<string, CityVisibility>()
+
+/** How one event looks from one place. Cached: city pages ask for the same pairs. */
+export function visibilityAt(page: SkyEventPage, location: SkyLocation): CityVisibility {
+  const key = `${page.slug}|${location.slug}`
+  const hit = atCache.get(key)
+  if (hit) return hit
+  const v = visibilityAtUncached(page, location)
+  atCache.set(key, v)
+  return v
+}
+
+function visibilityAtUncached(page: SkyEventPage, location: SkyLocation): CityVisibility {
+  const event = sameEventAt(page, location)
+  if (!event) {
     return {
       location,
-      event,
-      state: s === 'visible' || s === 'partial' ? s : 'not-visible',
-      detail: event.visibility.detail,
+      state: 'not-visible' as const,
+      detail:
+        page.type === 'ECLIPSE' && page.slug.startsWith('solar')
+          ? `The Moon does not cover any part of the Sun as seen from ${location.name}.`
+          : `Not above the horizon from ${location.name} at the time that matters.`,
     }
-  })
+  }
+  if (event.type === 'CONJUNCTION') {
+    const dark = conjunctionInDarkness(event, location)
+    if (dark) return { location, event, ...dark }
+  }
+  const s = event.visibility.state
+  return {
+    location,
+    event,
+    state: s === 'visible' || s === 'partial' ? s : 'not-visible',
+    detail: event.visibility.detail,
+  }
 }
 
 /** Moonlight on the peak night, from Delhi, for meteor pages. */
