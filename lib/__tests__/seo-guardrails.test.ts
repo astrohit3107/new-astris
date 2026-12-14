@@ -244,3 +244,67 @@ describe('sky event pages', () => {
     expect(events.length).toBeLessThan(pages.length)
   })
 }, 120_000)
+
+/* ------------------------------------------------- phase 3: venue, widget, cities */
+import { NAKSHATRAALAY_OPENING } from '@/lib/nakshatraalay-data'
+import { tonightDate, tonightFor } from '@/lib/astronomy/tonight'
+import { embedSnippet } from '@/lib/widget-snippet'
+import { getLocation as locationBySlug } from '@/lib/astronomy/observer'
+import { getGuide as guideBySlug } from '@/lib/seo/registry'
+
+describe('Nakshatraalay opening', () => {
+  it('says February 2027 in Delhi NCR, and nothing about a move or a reopening', () => {
+    expect(NAKSHATRAALAY_OPENING.month).toBe('February 2027')
+    expect(NAKSHATRAALAY_OPENING.area).toBe('Delhi NCR')
+    const files = ['app', 'components', 'lib'].flatMap((d) =>
+      readdirSync(d, { recursive: true, withFileTypes: true })
+        .filter((f) => f.isFile() && /\.(ts|tsx)$/.test(f.name) && !f.parentPath.includes('__tests__'))
+        .map((f) => path.join(f.parentPath, f.name)),
+    )
+    const stale = files.filter((f) => /moving to a new location|reopens? (at|as soon|when)|on the move/i.test(readFileSync(f, 'utf8')))
+    expect(stale).toEqual([])
+  })
+})
+
+describe("tonight's sky widget", () => {
+  const delhi = locationBySlug('delhi')!
+
+  it('treats 2 am as still last night, and noon as tonight', () => {
+    expect(tonightDate(delhi, new Date('2027-01-10T20:30:00Z'))).toBe('2027-01-10') // 2 am IST on the 11th
+    expect(tonightDate(delhi, new Date('2027-01-11T06:30:00Z'))).toBe('2027-01-11') // noon IST
+  })
+
+  it('gives a dark window and only naked-eye planets', () => {
+    const t = tonightFor(delhi, new Date('2027-02-11T06:30:00Z'))
+    expect(t.darkFrom!.getTime()).toBeLessThan(t.darkTo!.getTime())
+    expect(t.planets.map((p) => p.name)).toContain('Jupiter') // opposition night
+    expect(t.planets.some((p) => p.name === 'Uranus' || p.name === 'Neptune')).toBe(false)
+  })
+
+  it('puts the credit link outside the iframe, pointing at the calendar', () => {
+    const code = embedSnippet('https://www.astriseducation.in', delhi)
+    const [frame, credit] = code.split('\n')
+    expect(frame).toMatch(/^<iframe src="https:\/\/www\.astriseducation\.in\/embed\/tonight\/delhi"/)
+    expect(credit).toContain('href="https://www.astriseducation.in/stargazing-calendar/delhi"')
+  })
+
+  it('keeps /embed out of the sitemap', () => {
+    const all = [...pageEntries(), ...guideEntries()].map((e) => e.path)
+    expect(all.some((p) => p.startsWith('/embed'))).toBe(false)
+    expect(all).toContain('/tools/tonight-sky-widget')
+  })
+})
+
+describe('school club city pages', () => {
+  it('each carry a 12-month darkness table calculated for that city', () => {
+    for (const slug of ['delhi', 'noida', 'bangalore', 'chennai', 'chandigarh']) {
+      const g = guideBySlug(`astronomy-club-for-schools/${slug}`)!
+      const t = g.sections.find((s) => s.kind === 'table' && s.heading.startsWith('When it gets dark'))
+      expect(t && t.kind === 'table' && t.rows.length, slug).toBe(12)
+    }
+    const delhi = guideBySlug('astronomy-club-for-schools/delhi')!.sections.find((s) => s.kind === 'table' && s.heading.startsWith('When it gets dark'))
+    const chennai = guideBySlug('astronomy-club-for-schools/chennai')!.sections.find((s) => s.kind === 'table' && s.heading.startsWith('When it gets dark'))
+    // Different cities, different numbers: these are not one template with the name swapped.
+    expect(JSON.stringify(delhi)).not.toEqual(JSON.stringify(chennai).replaceAll('Chennai', 'Delhi'))
+  })
+})

@@ -80,6 +80,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="/tools/tonight-sky-widget" className="text-sm text-foreground/70 hover:text-foreground transition">
+                  Sky widget
+                </a>
+              </li>
+              <li>
                 <a href="/stargazing" className="text-sm text-foreground/70 hover:text-foreground transition">
                   Stargazing guides
                 </a>

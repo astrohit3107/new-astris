@@ -28,6 +28,11 @@ export const EXPLORE_LINKS = [
     detail: 'Meteor showers, eclipses and planets coming up, and which Indian cities can see each one.',
   },
   {
+    href: '/tools/tonight-sky-widget',
+    title: 'Tonight\u2019s sky widget',
+    detail: 'A free panel for your school or resort website: dark hours, the Moon and planets, updated hourly.',
+  },
+  {
     href: '/stargazing',
     title: 'Stargazing in India',
     detail: 'Where to go, when to go, and what you can see, including from inside a city.',

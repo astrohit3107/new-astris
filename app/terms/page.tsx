@@ -44,7 +44,7 @@ export default function TermsPage() {
       <Clause heading="2. What these terms cover">
         <p>
           These terms apply to every booking made and paid for on this website — currently the Sambhar
-          Lake Saturday nights, and Nakshatraalay’s experiences once it reopens at its new location.
+          Lake Saturday nights, and Nakshatraalay’s workshops once it opens in Delhi NCR in February 2027.
           Expeditions and group programmes arranged directly with us are covered by the terms in their
           written confirmation where those differ from these.
         </p>

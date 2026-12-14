@@ -31,9 +31,9 @@ const SAMBHAR = {
 
 const NAKSHATRAALAY = {
   label: 'Nakshatraalay',
-  title: 'Nakshatraalay — coming soon at a new location',
+  title: 'Nakshatraalay: opening in Delhi NCR, February 2027',
   detail:
-    'Our astronomy destination is moving to a new location. The sky calendar and the experiences are ready — bookings reopen when the new site does.',
+    'Our own astronomy venue opens in Delhi NCR in February 2027, with night sky, astronomy and kids\u2019 workshops for families and couples.',
   href: '/nakshatraalay/gurgaon',
 }
 

@@ -60,7 +60,7 @@ export function getBookable(slug: string): Bookable | undefined {
     priceTiers: e.priceTiers,
     slotsPerNight: e.slotsPerNight,
     open: NAKSHATRAALAY.bookingsOpen,
-    closedMessage: 'Nakshatraalay is closed while we move to a new location. Bookings will reopen soon.',
+    closedMessage: 'Nakshatraalay opens at its new site in Delhi NCR in February 2027. Bookings open nearer the date.',
     saturdaysOnly: false,
     bring: e.bring,
     includes: e.includes,

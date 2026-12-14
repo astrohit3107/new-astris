@@ -278,7 +278,7 @@ export default function ReservationForm({
           {sambhar ? 'Rates coming shortly' : 'Coming soon'}
         </span>
         <h3 className="font-display mt-4 text-xl font-semibold text-white">
-          {sambhar ? 'Hold your Saturday' : 'We are moving to a new location'}
+          {sambhar ? 'Hold your Saturday' : 'Opening in Delhi NCR, February 2027'}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-white/60">{experience.closedMessage}</p>
         {sambhar ? (

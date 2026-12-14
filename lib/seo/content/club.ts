@@ -23,6 +23,8 @@
 
 import type { ExperienceLink, Guide, SeoCta, SeoFaq, SeoSection } from '@/lib/seo/types'
 import { NAKSHATRAALAY } from '@/lib/nakshatraalay-data'
+import { getLocation } from '@/lib/astronomy/observer'
+import { twilight } from '@/lib/astronomy/night'
 
 const UPDATED = '2026-12-14'
 
@@ -175,7 +177,7 @@ const CITIES: City[] = [
       'On campus, Gurgaon shares Delhi’s bright Bortle 8–9 sky and its monsoon and winter haze. The difference is what lies just beyond the city: the Aravalli country to the south is noticeably darker and close enough that an evening sky-watch away from the city lights is a short trip rather than an expedition.',
       NK_OPEN
         ? 'Astris runs Nakshatraalay, its own astronomy destination, in Gurgaon. That puts a ready-made observing site, with telescopes and educators, within reach of every Gurgaon school.'
-        : 'Nakshatraalay, Astris’s own astronomy destination, is moving to a new location. Until it reopens, the club’s family sky-watches run on the school’s own campus.',
+        : 'Nakshatraalay, Astris’s own astronomy venue, opens at its new site in Delhi NCR in February 2027. Until then, the club’s family sky-watches run on the school’s own campus.',
     ],
     seasons: [
       { window: 'October – November', suits: 'First sky-watch, the Moon and the bright planets' },
@@ -188,7 +190,7 @@ const CITIES: City[] = [
         title: 'Nakshatraalay',
         detail: NK_OPEN
           ? 'Astris’s own telescope destination in Gurgaon, used for school visits and evening observing.'
-          : 'Astris’s own telescope destination, moving to a new location. School visits and evening observing resume when it reopens.',
+          : 'Astris’s own astronomy venue, opening in Delhi NCR in February 2027. School visits can be arranged once it opens.',
       },
       {
         title: 'IB-ready mapping',
@@ -207,7 +209,7 @@ const CITIES: City[] = [
         answer:
           NK_OPEN
             ? 'Yes. The Aravalli country south of the city is noticeably darker than Gurgaon itself, and Astris runs Nakshatraalay in Gurgaon as an observing destination for schools.'
-            : 'Yes. The Aravalli country south of the city is noticeably darker than Gurgaon itself. Nakshatraalay, Astris’s observing destination for schools, is moving to a new location and will host school evenings again when it reopens.',
+            : 'Yes. The Aravalli country south of the city is noticeably darker than Gurgaon itself. Nakshatraalay, Astris’s own astronomy venue, opens in Delhi NCR in February 2027.',
       },
     ],
     related: ['astronomy-education/gurgaon', 'stargazing/near-delhi', 'astronomy-stays/near-delhi'],
@@ -707,12 +709,45 @@ const CITIES: City[] = [
 
 const CITY_SLUGS = CITIES.map((c) => `${HUB}/${c.slug}`)
 
+/**
+ * Where each city's sky is calculated. Noida is not in the engine's list; it
+ * is 20 km from central Delhi, which moves sunset by well under a minute.
+ */
+const SKY_SITE: Record<string, string> = { noida: 'delhi', bangalore: 'bengaluru' }
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const ist = (d: Date | null) =>
+  d ? d.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }) : 'n/a'
+
+/**
+ * Sunset, the start of full darkness and the hours of it, on the 15th of each
+ * month. Worked out for 2027, but the times repeat to within a couple of
+ * minutes every year, so the table does not go stale.
+ */
+function darknessTable(c: City): SeoSection | null {
+  const site = getLocation(SKY_SITE[c.slug] ?? c.slug)
+  if (!site) return null
+  const rows = MONTHS.map((m, i) => {
+    const t = twilight(site, `2027-${String(i + 1).padStart(2, '0')}-15`)
+    const mins = t.darknessMinutes
+    return [m, ist(t.sunset), ist(t.astronomicalEnd), mins ? `${Math.floor(mins / 60)}h ${String(mins % 60).padStart(2, '0')}m` : 'none']
+  })
+  return {
+    kind: 'table',
+    heading: `When it gets dark in ${c.name}`,
+    intro: `Calculated for ${site.name} on the 15th of each month, in IST. The Moon and bright planets show from about half an hour after sunset; faint stars need full darkness. School-evening sky-watches fit best in the months when full darkness starts early.`,
+    columns: ['Month', 'Sunset', 'Fully dark from', 'Hours of full darkness'],
+    rows,
+  }
+}
+
 function cityGuide(c: City): Guide {
   const others = CITY_SLUGS.filter((s) => s !== `${HUB}/${c.slug}`)
   const sections: SeoSection[] = [
     { kind: 'prose', heading: `Bringing the club to a ${c.name} school`, body: [availabilityFor(c)] },
     { kind: 'points', heading: 'How it works', points: MODEL_POINTS },
     { kind: 'prose', heading: `${c.name}’s sky, honestly`, body: c.sky },
+    ...(darknessTable(c) ? [darknessTable(c)!] : []),
     {
       kind: 'table',
       heading: `Planning the club year in ${c.name}`,
