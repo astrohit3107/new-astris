@@ -93,7 +93,7 @@ describe('facts that must match the business', () => {
 
 describe('homepage links', () => {
   it('points every guides-and-tools link at a page that exists', () => {
-    const otherRoutes = new Set(pageEntries().map((e) => e.path))
+    const otherRoutes = new Set([...pageEntries(), ...guideEntries()].map((e) => e.path))
     for (const l of EXPLORE_LINKS) {
       const ok = Boolean(getGuide(l.href.slice(1))) || otherRoutes.has(l.href)
       expect(ok, l.href).toBe(true)
@@ -192,3 +192,55 @@ describe('ISRO wording', () => {
     expect(statSync(path.join('public', ISRO_SPACE_TUTOR.letter)).size).toBeGreaterThan(10_000)
   })
 })
+
+/* -------------------------------------------------------------- sky events */
+import { Body, Equator, Horizon, Observer } from 'astronomy-engine'
+import { skyEventPages, visibilityByCity, CATALOGUE_FROM, CATALOGUE_TO } from '@/lib/astronomy/sky-events'
+
+describe('sky event pages', () => {
+  const pages = skyEventPages()
+
+  it('has one page per event, with short unique slugs and titles', () => {
+    expect(pages.length).toBeGreaterThan(10)
+    expect(new Set(pages.map((p) => p.slug)).size).toBe(pages.length)
+    for (const p of pages) {
+      expect(p.slug).toMatch(/^[a-z0-9-]+$/)
+      expect(p.title.length, p.title).toBeLessThanOrEqual(60)
+      expect(p.date >= CATALOGUE_FROM && p.date <= CATALOGUE_TO).toBe(true)
+    }
+  })
+
+  it('pins events we know: Geminids 2026 and the solar eclipse of 2 Aug 2027', () => {
+    expect(pages.find((p) => p.slug === 'geminids-meteor-shower-2026')?.date).toBe('2026-12-14')
+    const solar = pages.find((p) => p.slug === 'solar-eclipse-august-2027')!
+    expect(solar.date).toBe('2027-08-02')
+    // Total over North Africa, only partial from India: never claim more.
+    expect(visibilityByCity(solar).every((r) => r.state !== 'visible')).toBe(true)
+  })
+
+  it('never publishes an event nobody in India can see', () => {
+    for (const p of pages) {
+      expect(visibilityByCity(p).some((r) => r.state !== 'not-visible'), p.slug).toBe(true)
+    }
+  })
+
+  it('never sends anyone to look for a planet pairing in daylight', () => {
+    for (const p of pages.filter((x) => x.type === 'CONJUNCTION')) {
+      for (const r of visibilityByCity(p)) {
+        if (r.state === 'not-visible' || !r.event) continue
+        const at = r.when ?? r.event.peak
+        const ob = new Observer(r.location.latitude, r.location.longitude, r.location.elevation)
+        const eq = Equator(Body.Sun, at, ob, true, true)
+        expect(Horizon(at, ob, eq.ra, eq.dec, 'normal').altitude, `${p.slug} ${r.location.slug}`).toBeLessThan(-5) // end of civil twilight, allowing for refraction
+      }
+    }
+  })
+
+  it('sitemap lists the index and only events near the build date', () => {
+    const paths = guideEntries().map((e) => e.path)
+    expect(paths).toContain('/sky-events')
+    const events = paths.filter((p) => p.startsWith('/sky-events/'))
+    expect(events.length).toBeGreaterThan(0)
+    expect(events.length).toBeLessThan(pages.length)
+  })
+}, 120_000)
