@@ -25,6 +25,7 @@ import type { ExperienceLink, Guide, SeoCta, SeoFaq, SeoSection } from '@/lib/se
 import { NAKSHATRAALAY } from '@/lib/nakshatraalay-data'
 import { getLocation } from '@/lib/astronomy/observer'
 import { twilight } from '@/lib/astronomy/night'
+import { prettyDate, skyEventPages, visibilityAt, type SkyEventPage } from '@/lib/astronomy/sky-events'
 
 const UPDATED = '2026-12-14'
 
@@ -727,31 +728,91 @@ const ist = (d: Date | null) =>
 function darknessTable(c: City): SeoSection | null {
   const site = getLocation(SKY_SITE[c.slug] ?? c.slug)
   if (!site) return null
-  const rows = MONTHS.map((m, i) => {
-    const t = twilight(site, `2027-${String(i + 1).padStart(2, '0')}-15`)
+  const nights = MONTHS.map((m, i) => ({ m, t: twilight(site, `2027-${String(i + 1).padStart(2, '0')}-15`) }))
+  const rows = nights.map(({ m, t }) => {
     const mins = t.darknessMinutes
     return [m, ist(t.sunset), ist(t.astronomicalEnd), mins ? `${Math.floor(mins / 60)}h ${String(mins % 60).padStart(2, '0')}m` : 'none']
   })
+  // Minutes after midnight IST, to find the earliest and latest dark.
+  const clock = (d: Date | null) => (d ? ((d.getUTCHours() * 60 + d.getUTCMinutes() + 330) % 1440) : Infinity)
+  const byDark = [...nights].filter((n) => n.t.astronomicalEnd).sort((a, b) => clock(a.t.astronomicalEnd) - clock(b.t.astronomicalEnd))
+  const first = byDark[0]
+  const last = byDark[byDark.length - 1]
+  const range = first && last
+    ? ` In ${c.name} it is fully dark by ${ist(first.t.astronomicalEnd)} in ${first.m}, but not until ${ist(last.t.astronomicalEnd)} in ${last.m}.`
+    : ''
   return {
     kind: 'table',
     heading: `When it gets dark in ${c.name}`,
-    intro: `Calculated for ${site.name} on the 15th of each month, in IST. The Moon and bright planets show from about half an hour after sunset; faint stars need full darkness. School-evening sky-watches fit best in the months when full darkness starts early.`,
+    intro: `Calculated for ${site.name} on the 15th of each month, in IST.${range} The Moon and bright planets show from about half an hour after sunset; faint stars need full darkness.`,
     columns: ['Month', 'Sunset', 'Fully dark from', 'Hours of full darkness'],
     rows,
   }
 }
 
+/** How a school club uses each kind of event, in one honest line. */
+function clubUse(p: SkyEventPage): string {
+  switch (p.type) {
+    case 'METEOR_SHOWER':
+      return 'Best after midnight, so a family night at home rather than a school session'
+    case 'OPPOSITION':
+      return 'Up all night at its brightest: a natural evening sky-watch'
+    case 'CONJUNCTION':
+      return 'Two bright objects side by side after dusk: an easy first target at a sky-watch'
+    default:
+      return p.slug.startsWith('solar')
+        ? 'In daylight: a school-hours session through certified solar filters'
+        : 'A faint shading on the Moon that is easy to miss: a talking point more than a sight'
+  }
+}
+
+const todayIst = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
+
+/**
+ * The next twelve months of sky events a club in this city can see, from the same
+ * engine as /sky-events. Anything under 10° up is left out: from a school
+ * roof it is behind buildings.
+ */
+function cityEvents(c: City): SeoSection | null {
+  const location = getLocation(SKY_SITE[c.slug] ?? c.slug)
+  if (!location) return null
+  const today = todayIst()
+  const yearOn = `${Number(today.slice(0, 4)) + 1}${today.slice(4)}`
+  const rows: string[][] = []
+  for (const p of skyEventPages()) {
+    if (p.date < today || p.date >= yearOn) continue
+    const v = visibilityAt(p, location)
+    if (v.state === 'not-visible') continue
+    const deg = v.detail.match(/(\d+)°/)
+    if (deg && Number(deg[1]) < 10) continue
+    const name = p.h1.replace(/,\s*\d.*$/, '').replace(/ \d{4} in India$/, '')
+    rows.push([prettyDate(p.date), name, v.detail, clubUse(p)])
+  }
+  if (rows.length < 3) return null
+  return {
+    kind: 'table',
+    heading: `Sky events a ${c.name} club can plan around this year`,
+    intro: `Worked out for ${location.name}. Events that never rise far enough from ${c.name} are left out. Each one has its own page under Sky events, with times for 34 places in India.`,
+    columns: ['Date', 'Event', `From ${c.name}`, 'How the club uses it'],
+    rows,
+  }
+}
+
+const MODEL_LINE =
+  'The model is the same in every city: no cost to the school, one weekly slot, lessons tied to the NCERT chapters each grade band is already studying, and seven telescope sessions a year. What changes from city to city is the sky and the calendar, and that is what the rest of this page covers.'
+
 function cityGuide(c: City): Guide {
   const others = CITY_SLUGS.filter((s) => s !== `${HUB}/${c.slug}`)
+  const events = cityEvents(c)
   const sections: SeoSection[] = [
-    { kind: 'prose', heading: `Bringing the club to a ${c.name} school`, body: [availabilityFor(c)] },
-    { kind: 'points', heading: 'How it works', points: MODEL_POINTS },
+    { kind: 'prose', heading: `Bringing the club to a ${c.name} school`, body: [availabilityFor(c), MODEL_LINE] },
     { kind: 'prose', heading: `${c.name}’s sky, honestly`, body: c.sky },
     ...(darknessTable(c) ? [darknessTable(c)!] : []),
+    ...(events ? [events] : []),
     {
       kind: 'table',
       heading: `Planning the club year in ${c.name}`,
-      intro: 'The club runs from April to February. In each city its evening sky-watches go into the clearest months, and daytime solar sessions and indoor builds carry the rest.',
+      intro: `The club runs from April to February. This is how that year fits ${c.name}’s weather.`,
       columns: ['Months', 'What the club uses them for'],
       rows: c.seasons.map((s) => [s.window, s.suits]),
     },
