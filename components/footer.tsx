@@ -75,6 +75,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="/sky-events" className="text-sm text-foreground/70 hover:text-foreground transition">
+                  Sky events
+                </a>
+              </li>
+              <li>
                 <a href="/stargazing" className="text-sm text-foreground/70 hover:text-foreground transition">
                   Stargazing guides
                 </a>

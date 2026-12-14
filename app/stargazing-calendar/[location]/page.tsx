@@ -6,6 +6,7 @@ import { SITE_URL } from '@/lib/site-config'
 import { LOCATIONS, getLocation } from '@/lib/astronomy/observer'
 import { nightFor } from '@/lib/astronomy/night'
 import { eventsFor } from '@/lib/astronomy/events'
+import { skyEventPages } from '@/lib/astronomy/sky-events'
 import StargazingCalendar from '@/components/stargazing-calendar/calendar'
 import NakshatraalayNav from '@/components/nakshatraalay/nav'
 
@@ -45,6 +46,11 @@ export default async function LocationCalendarPage({ params }: { params: Promise
   const upcoming = eventsFor(l, new Date(), 90)
     .filter((e) => e.visibility.state === 'visible' || e.visibility.state === 'partial')
     .slice(0, 6)
+
+  // Events that have their own page link to it (matched on type and date).
+  const eventPages = skyEventPages()
+  const pageFor = (e: { type: string; date: string }) =>
+    eventPages.find((p) => p.type === e.type && Math.abs(Date.parse(p.date) - Date.parse(e.date)) <= 86400_000)
 
   const hrs = tonight.twilight.darknessMinutes
     ? `${Math.floor(tonight.twilight.darknessMinutes / 60)}h ${tonight.twilight.darknessMinutes % 60}m`
@@ -97,7 +103,13 @@ export default async function LocationCalendarPage({ params }: { params: Promise
               {upcoming.map((e) => (
                 <li key={e.id} className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
                   <p className="text-sm font-semibold text-white">
-                    {e.name}
+                    {pageFor(e) ? (
+                      <Link href={`/sky-events/${pageFor(e)!.slug}`} className="underline-offset-4 hover:underline">
+                        {e.name}
+                      </Link>
+                    ) : (
+                      e.name
+                    )}
                     <span className="ml-2 text-xs font-normal text-white/40">
                       {new Date(`${e.date}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })}
                     </span>
@@ -106,9 +118,14 @@ export default async function LocationCalendarPage({ params }: { params: Promise
                 </li>
               ))}
             </ul>
-            <Link href="/stargazing-calendar/methodology" className="mt-7 inline-block text-sm font-semibold text-[var(--av-gold)] hover:underline">
-              How these are calculated →
-            </Link>
+            <div className="mt-7 flex flex-wrap gap-6">
+              <Link href="/sky-events" className="text-sm font-semibold text-[var(--av-gold)] hover:underline">
+                All sky events for India →
+              </Link>
+              <Link href="/stargazing-calendar/methodology" className="text-sm font-semibold text-[var(--av-gold)] hover:underline">
+                How these are calculated →
+              </Link>
+            </div>
           </div>
         </section>
       )}

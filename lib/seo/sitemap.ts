@@ -17,6 +17,7 @@
  *  noindex URLs. Everything listed returns 200 and is self-canonical.
  * ========================================================================== */
 
+import { SKY_EVENTS_RELEASED, skyEventPages } from '@/lib/astronomy/sky-events'
 import { SITE_URL } from '@/lib/site-config'
 import { activeDestinations } from '@/lib/astroventure-data'
 import { experiences as nakshatraalayExperiences, NAKSHATRAALAY } from '@/lib/nakshatraalay-data'
@@ -140,6 +141,31 @@ export function experienceEntries(): SitemapEntry[] {
 
 /* ---------------------------------------------------------------- guides */
 export function guideEntries(): SitemapEntry[] {
+  return [...guidePageEntries(), ...skyEventEntries()]
+}
+
+/**
+ * Sky event pages. Only events from 45 days ago to about six months ahead are
+ * submitted; the rest stay reachable from /sky-events. lastmod is the date the
+ * pages were published: the astronomy on them never changes.
+ */
+function skyEventEntries(): SitemapEntry[] {
+  const from = new Date(Date.parse(`${BUILD_DATE}T00:00:00Z`) - 45 * 86400_000).toISOString().slice(0, 10)
+  const to = new Date(Date.parse(`${BUILD_DATE}T00:00:00Z`) + 200 * 86400_000).toISOString().slice(0, 10)
+  return [
+    { path: '/sky-events', priority: 0.8, changeFrequency: 'weekly' as const, lastModified: SKY_EVENTS_RELEASED },
+    ...skyEventPages()
+      .filter((p) => p.date >= from && p.date <= to)
+      .map((p) => ({
+        path: `/sky-events/${p.slug}`,
+        priority: 0.6,
+        changeFrequency: 'monthly' as const,
+        lastModified: SKY_EVENTS_RELEASED,
+      })),
+  ]
+}
+
+function guidePageEntries(): SitemapEntry[] {
   return guides.map((g) => ({
     path: `/${g.slug}`,
     // Hubs carry slightly more weight than their supporting pages.

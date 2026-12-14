@@ -23,6 +23,11 @@ export const EXPLORE_LINKS = [
     detail: 'The best nights of the coming weeks for 37 places in India, from Moon phase and darkness.',
   },
   {
+    href: '/sky-events',
+    title: 'Sky events',
+    detail: 'Meteor showers, eclipses and planets coming up, and which Indian cities can see each one.',
+  },
+  {
     href: '/stargazing',
     title: 'Stargazing in India',
     detail: 'Where to go, when to go, and what you can see, including from inside a city.',

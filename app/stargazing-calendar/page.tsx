@@ -96,9 +96,14 @@ export default function StargazingCalendarPage() {
               </Link>
             ))}
           </div>
-          <Link href={`${PATH}/methodology`} className="mt-8 inline-block text-sm font-semibold text-[var(--av-gold)] hover:underline">
-            How Astris calculates the sky →
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-6">
+            <Link href="/sky-events" className="text-sm font-semibold text-[var(--av-gold)] hover:underline">
+              Meteor showers, eclipses and planets coming up →
+            </Link>
+            <Link href={`${PATH}/methodology`} className="text-sm font-semibold text-[var(--av-gold)] hover:underline">
+              How Astris calculates the sky →
+            </Link>
+          </div>
         </div>
       </section>
     </main>
