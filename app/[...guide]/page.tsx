@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import GuidePage from '@/components/seo/guide-page'
 import { getGuide, guides } from '@/lib/seo/registry'
 import { guideJsonLd } from '@/lib/seo/schema'
+import { hindiPathFor } from '@/lib/seo/hindi'
 import { SITE } from '@/lib/site-config'
 
 /**
@@ -39,13 +40,16 @@ export async function generateMetadata({
   if (!guide) return {}
 
   const path = `/${guide.slug}`
+  const hindi = hindiPathFor(guide.slug)
 
   return {
     title: guide.title,
     description: guide.description,
     // Self-referencing canonical, resolved against the canonical production
     // origin by metadataBase in the root layout.
-    alternates: { canonical: path },
+    alternates: hindi
+      ? { canonical: path, languages: { 'en-IN': path, 'hi-IN': hindi, 'x-default': path } }
+      : { canonical: path },
     keywords: guide.keywords ? [...guide.keywords] : undefined,
     openGraph: {
       type: 'article',
@@ -78,7 +82,7 @@ export default async function GuideRoute({ params }: { params: Promise<Params> }
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(guideJsonLd(guide)) }}
       />
-      <GuidePage guide={guide} />
+      <GuidePage guide={guide} languageLink={hindiPathFor(guide.slug)} />
     </>
   )
 }

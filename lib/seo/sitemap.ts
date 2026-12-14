@@ -22,6 +22,7 @@ import { SITE_URL } from '@/lib/site-config'
 import { activeDestinations } from '@/lib/astroventure-data'
 import { experiences as nakshatraalayExperiences, NAKSHATRAALAY } from '@/lib/nakshatraalay-data'
 import { guides } from '@/lib/seo/registry'
+import { HINDI_RELEASED, hindiGuides } from '@/lib/seo/hindi'
 import { LOCATIONS } from '@/lib/astronomy/observer'
 
 export interface SitemapEntry {
@@ -142,7 +143,17 @@ export function experienceEntries(): SitemapEntry[] {
 
 /* ---------------------------------------------------------------- guides */
 export function guideEntries(): SitemapEntry[] {
-  return [...guidePageEntries(), ...skyEventEntries()]
+  return [...guidePageEntries(), ...hindiEntries(), ...skyEventEntries()]
+}
+
+/** Hindi guides, dated when they were published. */
+function hindiEntries(): SitemapEntry[] {
+  return hindiGuides.map((g) => ({
+    path: `/${g.slug}`,
+    priority: g.isHub ? 0.7 : 0.6,
+    changeFrequency: 'monthly' as const,
+    lastModified: HINDI_RELEASED,
+  }))
 }
 
 /**
