@@ -15,8 +15,8 @@
  *
  *  Deliberately NOT emitted here: Event (real trip dates get Event markup on
  *  the trip pages, from lib/seo/event-schema.ts), Product/Offer (no
- *  invented prices), Review or AggregateRating (there are no reviews), and
- *  author Person markup (no fabricated author profiles). The publisher is the
+ *  invented prices), Review or AggregateRating (there are no reviews). The
+ *  author is a real founder with a profile page (lib/team.ts). The publisher is the
  *  Organization already defined in the root layout, referenced by @id so the
  *  whole site resolves to one entity rather than several.
  * ========================================================================== */
@@ -24,6 +24,7 @@
 import { SITE_URL, absoluteUrl, SITE } from '@/lib/site-config'
 import { breadcrumbsFor } from '@/lib/seo/registry'
 import type { Guide } from '@/lib/seo/types'
+import { authorFor, personRef } from '@/lib/team'
 
 /** @id of the Organization declared once in app/layout.tsx. */
 const ORG_ID = `${SITE_URL}/#organization`
@@ -46,8 +47,9 @@ export function guideJsonLd(guide: Guide) {
       // Content-review date. Not a fabricated original publication date.
       dateModified: guide.updated,
       publisher: { '@id': ORG_ID },
-      // The organisation is the author. No invented bylines.
-      author: { '@id': ORG_ID },
+      // The named founder who signs this cluster (lib/team.ts). The byline is
+      // shown on the page and links to the author's profile.
+      author: personRef(authorFor(guide.cluster)),
       // The guide's own preview card (app/og/guides), not the logo.
       image: absoluteUrl(`/og/guides/${guide.slug}`),
     },

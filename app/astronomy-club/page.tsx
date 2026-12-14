@@ -730,11 +730,24 @@ export default function AstronomyClubPage() {
                   {WHY.founders.map((f, i) => (
                     <Reveal key={f.name} delay={i * 150}>
                       <article className="h-full rounded-3xl p-6 ring-1 ring-[#D5DCE6] sm:p-8">
-                        <div>
-                          <h3 className="text-xl font-bold">{f.name}</h3>
-                          <p className="text-sm font-semibold text-[#0B7285]">{f.role}</p>
-                          <p className="mt-3 text-pretty leading-relaxed text-[#3B4663]">{f.bio}</p>
+                        <div className="flex items-center gap-4">
+                          <img
+                            src={f.photo}
+                            alt={f.name}
+                            width={640}
+                            height={640}
+                            loading="lazy"
+                            className="h-16 w-16 shrink-0 rounded-2xl object-cover"
+                          />
+                          <div>
+                            <h3 className="text-xl font-bold">{f.name}</h3>
+                            <p className="text-sm font-semibold text-[#0B7285]">{f.role}</p>
+                          </div>
                         </div>
+                        <p className="mt-4 text-pretty leading-relaxed text-[#3B4663]">{f.bio}</p>
+                        <a href={f.href} className="mt-4 inline-flex text-sm font-semibold text-[#0B7285] underline-offset-4 hover:underline">
+                          Full profile →
+                        </a>
                       </article>
                     </Reveal>
                   ))}

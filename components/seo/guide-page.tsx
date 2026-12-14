@@ -6,6 +6,7 @@ import Footer from '@/components/footer'
 import { Reveal, Eyebrow, Rule, CtaPair } from '@/components/program/ui'
 import type { Guide, SeoSection } from '@/lib/seo/types'
 import { breadcrumbsFor, relatedGuides, clusterById } from '@/lib/seo/registry'
+import { authorFor, teamPath } from '@/lib/team'
 
 /**
  * ============================================================================
@@ -164,6 +165,34 @@ function SectionRenderer({ section }: { section: SeoSection }) {
   }
 }
 
+/* ------------------------------------------------------------------ byline */
+
+function Byline({ guide }: { guide: Guide }) {
+  const author = authorFor(guide.cluster)
+  return (
+    <div className="mt-8 flex items-center gap-3 text-sm">
+      <img
+        src={author.photo}
+        alt=""
+        width={640}
+        height={640}
+        className="h-10 w-10 shrink-0 rounded-full object-cover"
+      />
+      <p className="text-foreground/60">
+        By{' '}
+        <Link href={teamPath(author.slug)} rel="author" className="font-semibold text-foreground underline-offset-4 hover:underline">
+          {author.name}
+        </Link>
+        , {author.role} ·{' '}
+        <time dateTime={guide.updated}>
+          Updated{' '}
+          {new Date(guide.updated).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+        </time>
+      </p>
+    </div>
+  )
+}
+
 /* ------------------------------------------------------------- breadcrumbs */
 
 function Breadcrumbs({ guide }: { guide: Guide }) {
@@ -310,6 +339,7 @@ export default function GuidePage({ guide }: { guide: Guide }) {
               <p className="mt-6 text-pretty text-lg leading-[1.7] text-foreground/70 sm:text-xl">
                 {guide.lede}
               </p>
+              <Byline guide={guide} />
             </div>
           </div>
         </header>

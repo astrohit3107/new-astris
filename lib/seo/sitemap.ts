@@ -81,6 +81,9 @@ export function pageEntries(): SitemapEntry[] {
     { path: '/nakshatraalay/gurgaon', priority: 0.7, changeFrequency: 'weekly', updated: '2026-11-17' },
     { path: '/experiences', priority: 0.6, changeFrequency: 'monthly', updated: '2026-11-17' },
     { path: '/guides', priority: 0.8, changeFrequency: 'weekly', updated: '2026-12-14' },
+    { path: '/about', priority: 0.6, changeFrequency: 'monthly', updated: '2026-12-14' },
+    { path: '/team/rohit-agrawal', priority: 0.5, changeFrequency: 'monthly', updated: '2026-12-14' },
+    { path: '/team/harshwardhan-patil', priority: 0.5, changeFrequency: 'monthly', updated: '2026-12-14' },
     // Site-wide booking terms. Cashfree requires these to be publicly
     // reachable, and a guest paying online must be able to find them.
     { path: '/cancellation-policy', priority: 0.3, changeFrequency: 'yearly', updated: '2026-11-17' },
