@@ -8,6 +8,7 @@ import ProgramTeasers from '@/components/program-teasers'
 import ExploreLinks from '@/components/explore-links'
 import NakshatraScopes from '@/components/nakshatra-scopes'
 import PartnersMarquee from '@/components/partners-marquee'
+import JaagirNote from '@/components/jaagir/home-note'
 import WhyAstris from '@/components/why-astris'
 import FinalCTA from '@/components/final-cta'
 import Footer from '@/components/footer'
@@ -24,6 +25,7 @@ export default function Home() {
       <ExploreLinks />
       <NakshatraScopes />
       <PartnersMarquee />
+      <JaagirNote />
       <WhyAstris />
       <FinalCTA />
       <Footer />
