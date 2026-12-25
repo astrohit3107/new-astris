@@ -49,7 +49,8 @@ export const PHOTOS = {
     width: 1500,
     height: 1979,
     alt: 'Orion, Aldebaran and the Pleiades above a dark line of trees at Jaagir Manor',
-    caption: 'Orion rising below Aldebaran and the Pleiades at 10:01 pm on 9 November 2026. Taken on a phone.',
+    caption:
+      'Orion rising on his side at 10:01 pm on 9 November 2026. The deer’s head is the small knot of stars just above orange Betelgeuse, left of centre. Taken on a phone.',
     credit: JAAGIR,
   },
   starTrails: {
@@ -194,6 +195,11 @@ export const STORY_FAQS: Faq[] = [
     question: 'Is Dudhwa good for stargazing?',
     answer:
       'Yes. In the 2025 Light Pollution Atlas, the sky over Jaagir Manor, on the edge of Dudhwa National Park, is modelled at 21.24 magnitudes per square arcsecond. That is about 35 times darker than central Delhi and about 21 times darker than central Lucknow.',
+  },
+  {
+    question: 'What can you see in the night sky at Dudhwa in winter?',
+    answer:
+      'From November to February the evening sky holds Krittika (the Pleiades), Rohini (Aldebaran), Mrigashira in Orion, the Orion Nebula and Sirius. Magha (Regulus) joins them late in the evening in January and by nightfall in March.',
   },
   {
     question: 'Who runs the astronomy sessions at Jaagir Manor?',

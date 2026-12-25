@@ -69,7 +69,7 @@ const withDate = (e: Entry): SitemapEntry => ({
 /* ------------------------------------------------------------ commercial */
 export function pageEntries(): SitemapEntry[] {
   const entries: Entry[] = [
-    { path: '/', priority: 1.0, changeFrequency: 'weekly', updated: '2026-12-14' },
+    { path: '/', priority: 1.0, changeFrequency: 'weekly', updated: '2026-12-25' },
     { path: '/schools', priority: 0.9, changeFrequency: 'monthly', updated: '2026-12-14' },
     { path: '/astroed', priority: 0.9, changeFrequency: 'monthly', updated: '2026-10-25' },
     { path: '/astronomy-club', priority: 0.9, changeFrequency: 'monthly', updated: '2026-10-26' },

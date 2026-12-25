@@ -15,8 +15,8 @@ export const revalidate = 86400
 
 const TITLE = 'Stargazing in Dudhwa: The Jaagir Manor Story'
 const DESCRIPTION =
-  'How Jaagir Manor, an old hunting lodge beside Dudhwa National Park, built its own astronomy evenings, with sky data and the part Astris Space played.'
-const H1 = 'After the tigers, the stars'
+  'How an old hunting lodge beside Dudhwa National Park learned to look up: the deer in Orion, how dark the sky is, and who runs the telescope at Jaagir Manor.'
+const H1 = 'The deer rose first'
 const OG = '/partners/jaagir/og-story.jpg'
 const author = TEAM['rohit-agrawal']
 
@@ -99,10 +99,10 @@ export default function JaagirStoryPage() {
             <div className="mx-auto grid max-w-6xl items-end gap-10 px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:px-8">
               <div className="lg:pb-10">
                 <h1 className="font-display text-[2.6rem] font-semibold leading-[1.06] tracking-[-0.02em] text-white sm:text-6xl">
-                  <span className="block">After the tigers,</span> the stars
+                  {H1}
                 </h1>
                 <p className="mt-6 max-w-xl text-pretty text-lg leading-[1.65] text-white/85 sm:text-xl">
-                  How Jaagir Manor, an old hunting lodge beside Dudhwa National Park, built astronomy evenings of its own.
+                  How an old hunting lodge beside Dudhwa National Park learned to look up.
                 </p>
                 <p className="mt-8 text-sm text-white/75">
                   By{' '}
@@ -132,16 +132,118 @@ export default function JaagirStoryPage() {
           <div className="space-y-16 px-4 py-16 sm:space-y-20 sm:px-6 sm:py-24 lg:px-8">
             <div className="mx-auto max-w-2xl space-y-5 text-pretty text-[20px] leading-[1.7] text-foreground/85">
               <p>
-                At one minute past ten on 9 November 2026, the night of the new Moon, a phone was pointed east over the
-                trees at Jaagir Manor.
+                At one minute past ten on 9 November 2026, the night of the new Moon, somebody at Jaagir Manor pointed a
+                phone at the eastern sky and caught a deer.
               </p>
               <p>
-                The photograph at the top of this page is what it caught. The tight cluster near the top is the Pleiades. The
-                orange star below it is Aldebaran, the eye of the Bull. Lower down, Orion is rising on his side, and the soft
-                smudge just right of his belt is a cloud of gas where new stars are being born.
+                You may know these stars as Orion, the hunter. India has another picture for them. The small knot of stars
+                at his head is Mrigashira, the deer’s head. The brilliant star that follows him up the sky, the one we call
+                Sirius in English, is Mrigavyadha: the deer hunter. All winter long he chases the deer from one horizon to
+                the other. He has never caught it.
               </p>
-              <p>There was no telescope involved. Dudhwa’s sky had been doing this every clear winter night, long before anyone set out chairs for it.</p>
+              <p>
+                Look at the photograph again. The deer is clear of the trees. The hunter is missing. At that moment he was
+                still below the horizon, and he would not rise for another thirteen minutes or so.
+              </p>
+              <p>It is a good place to start, because this is a story about a hunting lodge.</p>
             </div>
+
+            <Chapter title="A place built for hunters">
+              <p>
+                Jaagir Manor dates from the 1940s, when people came to this forest with guns. It stands near Palia Kalan,
+                close to the border with Nepal, among orchards and farmland, with the forest close by.
+              </p>
+              <p>
+                Then the forest changed sides. Part of it became a sanctuary for the swamp deer, and in 1977 it became
+                Dudhwa National Park. One of the people who fought hardest for that, Billy Arjan Singh, had been a keen
+                hunter himself.
+              </p>
+              <p>
+                The lodge changed too. It is a small hotel now, part of IHCL’s SeleQtions collection. Guests still set out
+                in the dark before dawn, and they still come back talking about tigers. None of them carries a gun. On the
+                ground, as in the sky, the deer got away.
+              </p>
+            </Chapter>
+
+            <Chapter title="The half of the day nobody used">
+              <p>
+                At most safari lodges the day ends with dinner. The jeeps are parked, the lights come on, and everybody
+                goes in, just as the other half of the wild is coming out overhead.
+              </p>
+              <p>
+                Kamaljit Singh, the owner of Jaagir Manor, wanted the night to be part of the stay. The programme that grew
+                from his idea is called the Cosmic Canopy, and the hotel’s own menu explains it better than we could: “By
+                day, you track the tiger through the Sal trees. By night, step out under the original wilderness: the
+                stars.” At the foot of the page, somebody has drawn Orion.
+              </p>
+            </Chapter>
+
+            <PhotoFigure photo={PHOTOS.starTrails} className="mx-auto max-w-2xl" />
+
+            <section className="mx-auto max-w-4xl">
+              <div className="mx-auto max-w-2xl">
+                <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-[-0.01em] text-foreground">Ninety stars, or two thousand</h2>
+                <div className="mt-5 space-y-5 text-pretty text-[18px] leading-[1.75] text-foreground/80">
+                  <p>
+                    An idea like that needs a sky that can keep its side of the bargain. Every resort says its stars are
+                    bright, so here are the numbers.
+                  </p>
+                  <p>
+                    On a clear night with no Moon, the sky over central Delhi hides all but about ninety stars. The sky over
+                    Jaagir is about 35 times darker, and there you can see roughly two thousand, with the Milky Way running
+                    between them. Deeper inside the park it is darker still.
+                  </p>
+                </div>
+              </div>
+              <div className="mt-8"><SkyTable /></div>
+              <p className="mt-2 text-sm leading-relaxed text-foreground/60">
+                Star counts are our own estimate from these values, for a person with good eyesight and an open horizon.
+              </p>
+            </section>
+
+            <PhotoFigure photo={PHOTOS.redLight} className="mx-auto max-w-4xl" />
+
+            <Chapter title="Four jobs, and then the door">
+              <p>
+                Our part came in four pieces. We handled the equipment. We installed it. We trained the staff.
+                And we designed the sessions.
+              </p>
+              <p>
+                The telescope has an eight-inch mirror, which gathers about 800 times as much light as your eye. The lamps
+                around it are red, because red light lets your eyes stay used to the dark. The rest is patience, and a safari
+                lodge has plenty of that. Anyone who has waited in a jeep for a tiger already knows how to do it: stop
+                talking, let your eyes settle, and trust that something will come.
+              </p>
+              <p>
+                Then we did the most important part of the job, which was to leave. Jaagir hosts every session itself. The
+                person beside you at the telescope is Mudit Verma, the hotel’s resident astronomer, and when a guest goes to
+                bed still talking about Saturn, that evening belongs to him and the Jaagir team. We are proud to be their
+                astronomy curation partner.
+              </p>
+            </Chapter>
+
+            <PhotoFigure photo={PHOTOS.mudit} className="mx-auto max-w-3xl" />
+
+            <Chapter title="A light from when the lodge was new">
+              <p>
+                If you come between January and May, ask Mudit for one star in particular. In India it is Magha, and its sign
+                is a royal throne. In the West it is Regulus, the little king, at the heart of the Lion.
+              </p>
+              <p>
+                Magha is about 79 light years away. So the light that reaches Jaagir this winter left the star around 1947.
+                India was becoming free. The lodge was new. The forest next door still belonged to the hunters. The light set
+                out all the same, and it has been on its way to this lawn ever since.
+              </p>
+              <p>
+                It will have crossed all that distance to a place built for hunting, and found people standing quietly in
+                the dark, looking up.
+              </p>
+              <p>
+                <Link href={STAY_PATH} className="font-semibold text-foreground underline decoration-accent underline-offset-4 hover:text-accent">
+                  See the Cosmic Canopy sessions, prices and rooms
+                </Link>
+              </p>
+            </Chapter>
 
             <dl className="mx-auto grid max-w-4xl gap-x-10 gap-y-6 rounded-xl border border-border bg-foreground/[0.02] p-6 sm:grid-cols-2 sm:p-8">
               {FACTS.map(([k, v]) => (
@@ -151,75 +253,6 @@ export default function JaagirStoryPage() {
                 </div>
               ))}
             </dl>
-
-            <Chapter title="A lodge that already knew how to wait">
-              <p>
-                Jaagir Manor began as a hunting lodge about eighty years ago. Today it is a small hotel in IHCL’s SeleQtions
-                collection, set among orchards and farmland near Palia Kalan, with the forest close by. People come for
-                the tigers, the rhinos and the birds.
-              </p>
-              <p>
-                Anyone who has sat in a safari jeep knows the discipline. You stop talking. You let your eyes settle. You
-                accept that the forest will show you something when it is ready. A telescope asks for exactly the same
-                patience, and guests here had been practising it all day.
-              </p>
-            </Chapter>
-
-            <section className="mx-auto max-w-4xl">
-              <div className="mx-auto max-w-2xl">
-                <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-[-0.01em] text-foreground">How dark is it, really?</h2>
-                <p className="mt-5 text-pretty text-[18px] leading-[1.75] text-foreground/80">
-                  Every resort says its stars are bright, so here are numbers. The sky over Jaagir is about 35 times
-                  darker than the sky over central Delhi, and about 21 times darker than central Lucknow. Deeper inside
-                  the park it is darker still. On a clear night without the Moon, that is dark enough to see the Milky Way.
-                </p>
-              </div>
-              <div className="mt-8"><SkyTable /></div>
-            </section>
-
-            <PhotoFigure photo={PHOTOS.starTrails} className="mx-auto max-w-2xl" />
-
-            <Chapter title="One owner’s idea">
-              <p>
-                Many properties have a sky like this and never mention it. The evening ends at dinner and the lights stay
-                on. Kamaljit Singh, the owner of Jaagir Manor, wanted the night to be part of the stay.
-              </p>
-              <p>
-                The hotel’s own menu says it best: “Where wildlife meets the cosmos.” By day you track the tiger through
-                the sal trees. By night you step out under what Jaagir calls the original wilderness, the stars.
-              </p>
-              <p>That programme is his vision. Our part was to help build it.</p>
-            </Chapter>
-
-            <PhotoFigure photo={PHOTOS.redLight} className="mx-auto max-w-4xl" />
-
-            <Chapter title="Our part, and theirs">
-              <p>
-                Astris Space is Jaagir Manor’s astronomy curation partner, and we are proud of that. It meant four pieces
-                of work. We chose the equipment. We installed it. We trained the staff who would use it. And we designed the sessions,
-                from what to show first to how long each one should run.
-              </p>
-              <p>
-                Then we stepped back. Jaagir hosts every session itself. The person beside you at the telescope is
-                Mudit Verma, the hotel’s resident astronomer. When a guest leaves
-                talking about Saturn or the Orion Nebula, that evening belongs to Mudit and the Jaagir team.
-              </p>
-            </Chapter>
-
-            <PhotoFigure photo={PHOTOS.mudit} className="mx-auto max-w-3xl" />
-
-            <Chapter title="The Cosmic Canopy">
-              <p>
-                Jaagir calls its programme the Cosmic Canopy, and it comes in three forms. The Sky Tour is a 45-minute
-                first meeting with the night. The Junior Navigator hands the telescope to children under 16. The Deep Space
-                Explorist is an hour and a half for people who look up once and lose track of time.
-              </p>
-              <p>
-                <Link href={STAY_PATH} className="font-semibold text-foreground underline decoration-accent underline-offset-4 hover:text-accent">
-                  See the sessions, prices and rooms at Jaagir Manor
-                </Link>
-              </p>
-            </Chapter>
 
             <section className="mx-auto max-w-2xl">
               <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-[-0.01em] text-foreground">When to go</h2>
@@ -234,6 +267,16 @@ export default function JaagirStoryPage() {
             <section className="mx-auto max-w-2xl">
               <h2 className="font-display text-3xl font-semibold leading-tight tracking-[-0.01em] text-foreground">Common questions</h2>
               <div className="mt-6"><FaqList faqs={STORY_FAQS} /></div>
+              <p className="mt-6 text-sm leading-relaxed text-foreground/60">
+                Sources: rising times worked out for Jaagir Manor with the astronomy-engine library. Star names from the{' '}
+                <a href="https://kosha.sanskrit.today/word/sa/मृगव्याध" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">Monier-Williams Sanskrit dictionary</a>
+                {' '}and{' '}
+                <a href="https://en.wikipedia.org/wiki/Mrigashira" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">Mrigashira</a>.
+                Park history from{' '}
+                <a href="https://en.wikipedia.org/wiki/Dudhwa_National_Park" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">Dudhwa National Park</a>
+                {' '}and{' '}
+                <a href="https://www.outlooktraveller.com/celebrating-people/the-remarkable-story-of-arjan-billy-singh-a-hunter-turned-conservationist" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">Outlook Traveller on Billy Arjan Singh</a>.
+              </p>
             </section>
           </div>
         </article>
