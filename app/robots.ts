@@ -24,8 +24,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        // Nothing user-facing lives under /api — keep it out of the index.
-        disallow: ['/api/'],
+        // Nothing user-facing lives under /api, and /go/ only redirects to
+        // partner booking pages, so neither belongs in the index.
+        disallow: ['/api/', '/go/'],
       },
     ],
     // The index plus each segment. Listing the segments as well as the index

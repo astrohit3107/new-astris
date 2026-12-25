@@ -97,7 +97,7 @@ function b64url(input: Buffer | string): string {
  * -------------------------------------------------------------------------- */
 let cachedToken: { token: string; expiresAt: number } | null = null
 
-async function accessToken(): Promise<string | null> {
+export async function accessToken(): Promise<string | null> {
   if (!isSheetsConfigured()) return null
   if (cachedToken && Date.now() < cachedToken.expiresAt) return cachedToken.token
 

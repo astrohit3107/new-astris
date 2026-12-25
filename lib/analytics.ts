@@ -24,6 +24,8 @@ export type ConversionEvent =
   | 'whatsapp_click'
   | 'phone_click'
   | 'email_click'
+  /** Taps on a partner booking button (/go/<partner>). */
+  | 'partner_click'
 
 type Params = Record<string, string | number | boolean>
 
@@ -56,11 +58,12 @@ export function trackConversion(name: ConversionEvent, params: Params = {}): voi
 }
 
 /**
- * Which contact event, if any, a link's href represents. Exported for tests.
+ * Which contact or partner event, if any, a link's href represents. Exported for tests.
  */
 export function contactEventFor(href: string): ConversionEvent | null {
   if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) return 'whatsapp_click'
   if (/^tel:/i.test(href)) return 'phone_click'
   if (/^mailto:/i.test(href)) return 'email_click'
+  if (/^\/go\//.test(href)) return 'partner_click'
   return null
 }

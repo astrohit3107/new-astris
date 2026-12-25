@@ -92,7 +92,9 @@ export default function PrivacyPage() {
           </li>
           <li>
             <span className="text-white/85">Google Sheets</span> — holds our booking diary, in a
-            private sheet only we can open.
+            private sheet only we can open. When you tap a partner hotel's booking button, we also
+            note the page, the button, the type of device and a code that changes every day. The
+            code lets us count visitors without storing your name or IP address.
           </li>
           <li>
             <span className="text-white/85">Google Maps</span> — the map on our location page is
