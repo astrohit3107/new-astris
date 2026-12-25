@@ -24,6 +24,7 @@ import { experiences as nakshatraalayExperiences, NAKSHATRAALAY } from '@/lib/na
 import { guides } from '@/lib/seo/registry'
 import { HINDI_RELEASED, hindiGuides } from '@/lib/seo/hindi'
 import { LOCATIONS } from '@/lib/astronomy/observer'
+import { JAAGIR_UPDATED, STAY_PATH, STORY_PATH } from '@/lib/jaagir-data'
 
 export interface SitemapEntry {
   path: string
@@ -72,7 +73,9 @@ export function pageEntries(): SitemapEntry[] {
     { path: '/schools', priority: 0.9, changeFrequency: 'monthly', updated: '2026-12-14' },
     { path: '/astroed', priority: 0.9, changeFrequency: 'monthly', updated: '2026-10-25' },
     { path: '/astronomy-club', priority: 0.9, changeFrequency: 'monthly', updated: '2026-10-26' },
-    { path: '/astrotrain', priority: 0.9, changeFrequency: 'monthly', updated: '2026-09-01' },
+    { path: '/astrotrain', priority: 0.9, changeFrequency: 'monthly', updated: '2026-12-25' },
+    { path: STORY_PATH, priority: 0.7, changeFrequency: 'monthly', updated: JAAGIR_UPDATED },
+    { path: STAY_PATH, priority: 0.7, changeFrequency: 'monthly', updated: JAAGIR_UPDATED },
     { path: '/astroventure-nights', priority: 0.9, changeFrequency: 'weekly', updated: '2026-12-14' },
     { path: '/astroventure-astrophotography', priority: 0.8, changeFrequency: 'monthly', updated: '2026-08-30' },
     { path: '/delhi-deep-sky-astrophotography-workshop', priority: 0.8, changeFrequency: 'monthly', updated: '2026-08-30' },
@@ -91,7 +94,7 @@ export function pageEntries(): SitemapEntry[] {
     // reachable, and a guest paying online must be able to find them.
     { path: '/cancellation-policy', priority: 0.3, changeFrequency: 'yearly', updated: '2026-11-17' },
     { path: '/rescheduling-policy', priority: 0.3, changeFrequency: 'yearly', updated: '2026-11-17' },
-    { path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly', updated: '2026-11-17' },
+    { path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly', updated: '2026-12-25' },
     { path: '/terms', priority: 0.3, changeFrequency: 'yearly', updated: '2026-11-17' },
     { path: '/contact', priority: 0.4, changeFrequency: 'yearly', updated: '2026-11-17' },
     // Left out on purpose:

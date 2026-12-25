@@ -29,6 +29,14 @@ const ASTROTRAIN_EXPERIENCE = {
   href: '/astrotrain',
 }
 
+const JAAGIR_STORY = {
+  label: 'Case study',
+  title: 'How Jaagir Manor in Dudhwa built its own astronomy evenings',
+  detail:
+    'An old hunting lodge beside Dudhwa National Park, its resident astronomer and the part we played: equipment, installation, training and session design.',
+  href: '/stories/jaagir-manor-dudhwa',
+}
+
 const ASTROTRAIN_CTA = {
   heading: 'Turn the sky above your property into something guests book for',
   body: 'AstroTrain equips the property, trains your team and sets up the sessions, so stargazing becomes a repeatable part of your evening run by your own staff rather than a visiting act.',
@@ -152,7 +160,7 @@ export const resortGuides: Guide[] = [
           'A well-designed programme has real content for them — the sky as navigation, how telescopes work, what is coming in the season ahead. That is part of what training covers, and it is what separates a programme from a piece of equipment.',
       },
     ],
-    experiences: [ASTROTRAIN_EXPERIENCE],
+    experiences: [ASTROTRAIN_EXPERIENCE, JAAGIR_STORY],
     related: [
       'resort-astronomy/stargazing-experience',
       'resort-astronomy/telescope-installation',

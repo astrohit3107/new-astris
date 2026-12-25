@@ -58,6 +58,14 @@ const SAMBHAR = {
   href: '/astroventure-nights/sambhar-lake',
 }
 
+const JAAGIR_STAY = {
+  label: 'Partner stay',
+  title: 'Jaagir Manor, Dudhwa: safaris by day, stargazing by night',
+  detail:
+    'A hotel beside Dudhwa National Park that runs its own astronomy sessions with a resident astronomer. We are its astronomy curation partner.',
+  href: '/stays/jaagir-manor-dudhwa',
+}
+
 const STAYS_CTA = {
   heading: 'A night where the sky is the reason you came',
   body: 'Every Saturday at Sambhar Lake: dinner, four to five hours at the telescope under an honest rural Bortle 4 sky, a night’s stay and breakfast. Nakshatraalay, our own astronomy venue, opens in Delhi NCR in February 2027.',
@@ -186,7 +194,7 @@ export const staysGuides: Guide[] = [
           'If the sky is the reason you are travelling, yes. The difference is not the room; it is whether the evening is designed around observation, and whether someone on site can run it well on the night you happen to be there.',
       },
     ],
-    experiences: [NAKSHATRAALAY, NIGHTS, EXPERIENCES],
+    experiences: [JAAGIR_STAY, NAKSHATRAALAY, NIGHTS, EXPERIENCES],
     related: [
       'astronomy-stays/near-delhi',
       'stargazing/weekend-trips',

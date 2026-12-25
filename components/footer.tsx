@@ -90,6 +90,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="/stays/jaagir-manor-dudhwa" className="text-sm text-foreground/70 hover:text-foreground transition">
+                  Jaagir Manor, Dudhwa
+                </a>
+              </li>
+              <li>
                 <a href="/astronomy-education" className="text-sm text-foreground/70 hover:text-foreground transition">
                   Astronomy for schools
                 </a>

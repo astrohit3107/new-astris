@@ -20,6 +20,8 @@ import {
   ASTROTRAIN_CONDITIONS_NOTE,
   ASTROTRAIN_SEO,
 } from '@/lib/astrotrain-data'
+import { PhotoFigure } from '@/components/jaagir/parts'
+import { PHOTOS, STORY_PATH } from '@/lib/jaagir-data'
 import { ENQUIRY, SITE_URL } from '@/lib/site-config'
 
 const ICONS: Record<string, LucideIcon> = {
@@ -261,6 +263,22 @@ export default function AstroTrainPage() {
                   </p>
                 </Reveal>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ───────────────────────── CASE STUDY ───────────────────────── */}
+        <section className="border-b border-border">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-2 lg:gap-16 lg:px-8">
+            <PhotoFigure photo={PHOTOS.redLight} />
+            <div>
+              <SectionHead
+                title="Jaagir Manor, Dudhwa"
+                lede="Jaagir Manor wanted its guests to have the night sky as well as the safari. We supplied and installed the equipment, trained the staff and designed the sessions. The hotel now runs the programme itself, with its own resident astronomer."
+              />
+              <a href={STORY_PATH} className="mt-7 inline-flex font-semibold text-foreground underline decoration-accent underline-offset-4 hover:text-accent">
+                Read the Jaagir Manor story
+              </a>
             </div>
           </div>
         </section>
