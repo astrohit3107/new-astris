@@ -53,13 +53,13 @@ afterEach(() => {
 })
 
 describe('partner links', () => {
-  it('sends the visitor to the partner with our tag and no ad ids', async () => {
+  it('sends the visitor to our Google Form, with no ad ids', async () => {
     const res = await click()
     expect(res.status).toBe(302)
     expect(res.headers.get('location')).toBe(PARTNERS.jaagir.url)
     expect(res.headers.get('cache-control')).toBe('no-store')
+    expect(PARTNERS.jaagir.url).toMatch(/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]{56}\/viewform$/)
     for (const { url } of Object.values(PARTNERS)) {
-      expect(url).toContain('utm_source=astris')
       expect(url).not.toMatch(/gclid|gbraid|wbraid|gad_/)
     }
   })

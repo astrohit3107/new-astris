@@ -8,7 +8,8 @@
  *  Both tabs create themselves on the first click.
  *
  *  WHAT THIS MEASURES: clicks, and an approximate count of people per day.
- *  It cannot see whether anyone went on to book. Only the partner can.
+ *  Jaagir's button opens our own enquiry form, whose answers go to a separate
+ *  private sheet. Whether a guest went on to book, only the hotel can say.
  *
  *  WHAT IS STORED: no name, contact detail, IP address or raw browser string.
  *  The visitor code is a keyed hash that changes every day, so it separates
@@ -33,9 +34,8 @@ export interface Partner {
 export const PARTNERS: Record<string, Partner> = {
   jaagir: {
     name: 'Jaagir Manor',
-    url:
-      'https://www.seleqtionshotels.com/en-in/hotels/jaagir-manor-dudhwa/offers-and-promotions/stay-a-bit-longer-breakfast-inclusive' +
-      '?utm_source=astris&utm_medium=referral&utm_campaign=jaagir-manor',
+    // Astris's Google Form, "Jaagir Manor, Dudhwa: stay and stargazing enquiry".
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSdUkM2jkK71AInT1U3q0nVRVJa8wuwYfg14GGHjom7pR8_TGw/viewform',
   },
 }
 

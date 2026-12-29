@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
 import { BookButton, DarkNights, FaqList, faqJsonLd, PhotoFigure } from '@/components/jaagir/parts'
-import { COSMIC_CANOPY, HOTEL_INFO, JAAGIR_UPDATED, PHOTOS, rupees, STAY_FAQS, STAY_PATH, STORY_PATH } from '@/lib/jaagir-data'
+import { BOOK_NOTE, COSMIC_CANOPY, HOTEL_INFO, JAAGIR_UPDATED, PHOTOS, rupees, STAY_FAQS, STAY_PATH, STORY_PATH } from '@/lib/jaagir-data'
 import { absoluteUrl, SITE, SITE_URL } from '@/lib/site-config'
 
 export const revalidate = 86400
@@ -117,7 +117,7 @@ export default function JaagirStayPage() {
             </p>
             <div className="mt-8"><BookButton from="stay-top" /></div>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-foreground/60">
-              Opens Jaagir’s offer for stays of three nights or more, breakfast included. For a shorter stay, call the hotel on {HOTEL_INFO.phone}.
+              {BOOK_NOTE}
             </p>
           </div>
           <figure>

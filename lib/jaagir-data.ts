@@ -23,10 +23,14 @@
 
 export const STORY_PATH = '/stories/jaagir-manor-dudhwa'
 export const STAY_PATH = '/stays/jaagir-manor-dudhwa'
-export const JAAGIR_UPDATED = '2026-12-25'
+export const JAAGIR_UPDATED = '2026-12-29'
 
 /** `from` names the button, so the click sheet shows which one was used. */
 export const bookHref = (from: string) => `/go/jaagir?from=${from}`
+
+/** Shown beside a booking button: the form is an enquiry, not a booking. */
+export const BOOK_NOTE =
+  'Opens a short form. We pass your request to Jaagir Manor, and the hotel confirms rooms, dates and prices with you. No payment is taken on the form.'
 
 const IMG = '/partners/jaagir'
 
@@ -201,11 +205,6 @@ export const STORY_FAQS: Faq[] = [
       'From November to February the evening sky holds Krittika (the Pleiades), Rohini (Aldebaran), Mrigashira in Orion, the Orion Nebula and Sirius. Magha (Regulus) joins them late in the evening in January and by nightfall in March.',
   },
   {
-    question: 'Who runs the astronomy sessions at Jaagir Manor?',
-    answer:
-      'Jaagir Manor does, led by its resident astronomer, Mudit Verma. Astris Space is the astronomy curation partner: we handled the equipment, installation, staff training and session design.',
-  },
-  {
     question: 'Can another hotel or resort set up something similar?',
     answer:
       'Yes, if it has a reasonably dark sky, an open spot away from lights and staff who want to learn. Astris does this work through its AstroTrain programme. Send us your location and we will tell you honestly what the sky there can support.',
@@ -231,6 +230,6 @@ export const STAY_FAQS: Faq[] = [
   {
     question: 'Do I book with Astris or with the hotel?',
     answer:
-      'With the hotel, for both your stay and your astronomy session. Our booking button opens Jaagir Manor’s page on the IHCL SeleQtions website. Astris does not take bookings or payments for Jaagir Manor.',
+      'With the hotel. Our booking button opens a short form for your dates and contact details, and we pass your request to Jaagir Manor. The hotel then confirms your room, your astronomy session and the price with you. Astris does not take payments for Jaagir Manor.',
   },
 ]

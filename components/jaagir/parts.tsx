@@ -38,7 +38,7 @@ export function BookButton({ from, label = 'Book your stay', onDark = false }: {
     >
       {label}
       <span aria-hidden="true">→</span>
-      <span className="sr-only">(opens the hotel website in a new tab)</span>
+      <span className="sr-only">(opens a Google Form in a new tab)</span>
     </a>
   )
 }
