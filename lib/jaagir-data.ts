@@ -12,7 +12,6 @@
  *    Cosmic Canopy sessions, prices   Jaagir's printed menu, 25 Dec 2026
  *    Rooms, dining, experiences       seleqtionshotels.com, 25 Dec 2026
  *    Coordinates, airport distance    the hotel's own address record
- *    Owner                            IHCL press release, January 2023
  *    PIN code                         left out: the hotel's site gives both
  *                                     262902 and 262904
  *    Sky brightness                   Light Pollution Atlas, 2025 data. It is
