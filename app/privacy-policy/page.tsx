@@ -97,6 +97,12 @@ export default function PrivacyPage() {
             code lets us count visitors without storing your name or IP address.
           </li>
           <li>
+            <span className="text-white/85">Google Forms</span> holds the enquiry form for Jaagir
+            Manor, a partner hotel. Your answers go to a private Google Sheet that only we can open.
+            With the permission you give on the form, we pass them to Jaagir Manor so the hotel can
+            reply to you.
+          </li>
+          <li>
             <span className="text-white/85">Google Maps</span> — the map on our location page is
             served by Google and may set cookies in your browser when it loads. It appears only on
             pages showing our location.
