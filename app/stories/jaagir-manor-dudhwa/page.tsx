@@ -171,8 +171,8 @@ export default function JaagirStoryPage() {
                 goes in, just as the other half of the wild is coming out overhead.
               </p>
               <p>
-                Kamaljit Singh, the owner of Jaagir Manor, wanted the night to be part of the stay. The programme that grew
-                from his idea is called the Cosmic Canopy, and the hotel’s own menu explains it better than we could: “By
+                The people at Jaagir Manor wanted the night to be part of the stay. The programme that grew from
+                that idea is called the Cosmic Canopy, and the hotel’s own menu explains it better than we could: “By
                 day, you track the tiger through the Sal trees. By night, step out under the original wilderness: the
                 stars.” At the foot of the page, somebody has drawn Orion.
               </p>
@@ -285,7 +285,7 @@ export default function JaagirStoryPage() {
           <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-20 lg:px-0">
             <h2 className="text-balance text-2xl font-semibold leading-tight text-foreground sm:text-3xl">Is there a dark sky over your property?</h2>
             <p className="mt-4 text-pretty text-[17px] leading-[1.7] text-foreground/70">
-              Jaagir had the sky, the space and an owner who wanted to use both. If that sounds like your hotel or resort, AstroTrain
+              Jaagir had the sky, the space and the will to use both. If that sounds like your hotel or resort, AstroTrain
               is how we do the rest: equipment, installation, training and sessions your own team can run.
             </p>
             <div className="mt-8">
